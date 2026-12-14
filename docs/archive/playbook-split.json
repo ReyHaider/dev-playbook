@@ -89,5 +89,10 @@
     "fate": "reworded",
     "reason": "Section 3 is in the engineering-rules skill, not this pack.",
     "where": "skills/stack-web-cloudflare/SKILL.md"
+  },
+  {
+    "line": "## 9. Clients",
+    "fate": "cut",
+    "reason": "The section heading; the skill has its own title, Client work."
   }
 ]
