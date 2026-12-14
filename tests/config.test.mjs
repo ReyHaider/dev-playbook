@@ -41,7 +41,7 @@ test("broken JSON is invalid", () => {
 });
 
 test("a UTF-8 byte order mark (PowerShell 5.1's Out-File) is ignored", () => {
-  assert.equal(load(`﻿${JSON.stringify(minimal)}`).status, "ok");
+  assert.equal(load(`\uFEFF${JSON.stringify(minimal)}`).status, "ok");
 });
 
 test("a JSON value that is not an object is invalid", () => {

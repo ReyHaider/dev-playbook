@@ -4,7 +4,7 @@ import { internalError } from "./messages.mjs";
 export async function readHookInput(stream = process.stdin) {
   const chunks = [];
   for await (const chunk of stream) chunks.push(chunk);
-  const text = Buffer.concat(chunks).toString("utf8").replace(/^﻿/, "").trim();
+  const text = Buffer.concat(chunks).toString("utf8").replace(/^\uFEFF/, "").trim();
   return text === "" ? {} : JSON.parse(text);
 }
 

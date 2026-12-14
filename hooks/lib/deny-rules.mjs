@@ -7,7 +7,7 @@ const EDIT_RULE = /^Edit\((.+)\)$/;
 
 function denyList(file) {
   try {
-    const deny = JSON.parse(readFileSync(file, "utf8").replace(/^﻿/, ""))?.permissions?.deny;
+    const deny = JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""))?.permissions?.deny;
     return Array.isArray(deny) ? deny : [];
   } catch {
     return [];
