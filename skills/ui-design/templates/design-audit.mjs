@@ -20,7 +20,7 @@
 // `<div` whose earlier attribute holds an arrow function (`=>`) ends at that `>` and its
 // `onClick=` is missed. The budget needs only counts that move when the code does.
 
-import { existsSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -161,6 +161,8 @@ export function main(argv, cwd, print) {
     print(`design audit: no ${CONFIG_FILE} here`);
     return 1;
   }
+  // A byte-order mark (Windows PowerShell 5.1 writes one) is not JSON; --write leaves it out.
+  if (raw.charCodeAt(0) === 0xfeff) raw = raw.slice(1);
   let config;
   try {
     config = JSON.parse(raw);
@@ -182,11 +184,15 @@ export function main(argv, cwd, print) {
     );
     return 1;
   }
-  const absent = config.roots.filter((root) => !existsSync(path.join(cwd, root)));
-  if (absent.length > 0) {
-    for (const root of absent) print(`design audit: root ${root} not found`);
-    return 1;
+  let rootsOk = true;
+  for (const root of config.roots) {
+    const dir = path.join(cwd, root);
+    if (!existsSync(dir)) print(`design audit: root ${root} not found`);
+    else if (!statSync(dir).isDirectory()) print(`design audit: root ${root} is not a folder`);
+    else continue;
+    rootsOk = false;
   }
+  if (!rootsOk) return 1;
 
   const counts = auditTree(cwd, config);
   const { rose, fell, missing, unknown } = compare(counts, config.counts ?? {});
