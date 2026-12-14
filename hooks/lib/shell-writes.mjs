@@ -149,6 +149,23 @@ const COPY = new Set(["cp", "copy", "copy-item", "cpi"]);
 // PowerShell's -Destination, or a prefix of it such as -Dest, with its value next or after ":".
 const DESTINATION = /^-(des[a-z]*)(?::(.*))?$/i;
 const GIT_WRITES = new Set(["checkout", "restore", "rm", "mv", "clean"]);
+// The options of `uv run` that take the next word as their value (uv 0.13), so the command after
+// them is found: `uv run --with rich python ...` runs python, not rich.
+const UV_RUN_VALUES = new Set([
+  "--extra", "--no-extra", "--group", "--no-group", "--only-group", "--no-editable-package",
+  "--env-file", "--with", "--with-editable", "--with-requirements", "--package", "--python-platform",
+  "--index", "--default-index", "--index-url", "--extra-index-url", "--find-links",
+  "--index-strategy", "--keyring-provider", "--upgrade-package", "--upgrade-group", "--resolution",
+  "--prerelease", "--prerelease-package", "--fork-strategy", "--exclude-newer",
+  "--exclude-newer-package", "--no-sources-package", "--reinstall-package", "--link-mode",
+  "--config-setting", "--config-settings-package", "--no-build-isolation-package",
+  "--no-build-package", "--no-binary-package", "--cache-dir", "--refresh-package", "--python",
+  "--color", "--allow-insecure-host", "--directory", "--project", "--config-file",
+]);
+// Short options that take a value: -w, -i, -f, -P, -C and -p, alone or last in a group.
+const UV_RUN_SHORT_VALUE = /^-[A-Za-z]*[wifPCp]$/;
+const uvRunValue = (flag) => UV_RUN_VALUES.has(flag) || UV_RUN_SHORT_VALUE.test(flag);
+const noValue = () => false;
 const PYTHON = /^(python[\d.]*|py)$/;
 const CODE_WRITES = /write|append|unlink|rmtree|rmSync|\.rm\(|remove\(|rename/;
 const OPEN_FOR_WRITE = /open\(\s*[^,()]+,\s*(?:mode\s*=\s*)?['"][rbt]*[wax+]|\.open\(\s*['"][rbt]*[wax+]/;
@@ -229,10 +246,13 @@ function analyse(words, ctx, depth) {
     while (w.length > 0 && /^[A-Za-z_]\w*=/.test(w[0])) w = w.slice(1);
     if (w.length === 0) return null;
     const name = commandName(w[0]);
+    let takesValue = noValue;
     if (PREFIXES.has(name)) w = w.slice(1);
-    else if (name === "uv" && w[1] === "run") w = w.slice(2);
-    else break;
-    while (w.length > 0 && w[0].startsWith("-")) w = w.slice(1);
+    else if (name === "uv" && w[1] === "run") {
+      w = w.slice(2);
+      takesValue = uvRunValue;
+    } else break;
+    while (w.length > 0 && w[0].startsWith("-")) w = w.slice(takesValue(w[0]) ? 2 : 1);
   }
   const name = commandName(w[0]);
   const args = w.slice(1);
