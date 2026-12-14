@@ -78,5 +78,10 @@
     "line": "## 6. Design, browser and UI testing",
     "fate": "cut",
     "reason": "The section's heading; the section is now its own skill, titled UI design."
+  },
+  {
+    "line": "## 11. Stack notes",
+    "fate": "cut",
+    "reason": "The section's heading; each stack pack is its own skill."
   }
 ]
