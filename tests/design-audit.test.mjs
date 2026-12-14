@@ -182,6 +182,27 @@ test("main: unreadable JSON fails", (t) => {
   assert.deepEqual(run(dir), { code: 1, lines: ["design audit: design-audit.json is not valid JSON"] });
 });
 
+// Windows PowerShell 5.1's Set-Content -Encoding utf8 starts the file with a byte-order mark.
+const BOM = String.fromCharCode(0xfeff);
+
+test("main: a config that starts with a byte-order mark is read", (t) => {
+  const json = `${BOM}${JSON.stringify({ ...config, counts: { ...zeros(), "raw-button": 2 } }, null, 2)}\n`;
+  const dir = project(t, twoButtons, json);
+  assert.deepEqual(run(dir), { code: 0, lines: ["design audit: 9 rules within budget"] });
+});
+
+test("main: --write on a config with a byte-order mark writes it without one", (t) => {
+  const dir = project(t, twoButtons, `${BOM}${JSON.stringify(config, null, 2)}\n`);
+  assert.deepEqual(run(dir, ["--write"]), { code: 0, lines: ["design audit: budget written"] });
+  const expected = { ...config, counts: { ...zeros(), "raw-button": 2 } };
+  assert.equal(readJson(dir), `${JSON.stringify(expected, null, 2)}\n`);
+});
+
+test("main: a root that is a file, not a folder, fails", (t) => {
+  const dir = project(t, { src: "not a folder" }, config);
+  assert.deepEqual(run(dir), { code: 1, lines: ["design audit: root src is not a folder"] });
+});
+
 test("main: a rule with no budget fails", (t) => {
   const counts = zeros();
   delete counts["clickable-div"];

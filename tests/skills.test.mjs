@@ -232,6 +232,21 @@ test("design-reviewer caps screenshots and grades findings", () => {
   }
 });
 
+// A project with no suite is a High finding and a native screen has no URL, so neither may stop
+// the review before it starts: the caller answers "none", and only the base, the head or the
+// DESIGN.md path missing stops it.
+test("design-reviewer goes on without a suite or a URL", () => {
+  const body = designReviewer();
+  const input = body.slice(body.indexOf("**Input.**"), body.indexOf("**Bash, read only.**"));
+  assert.ok(input.includes('the base URL of a running app, or "none"'), "the URL may be none");
+  assert.ok(input.includes('browser-check command, or "none"'), "the suite may be none");
+  assert.ok(
+    input.includes("If the base, the head or the DESIGN.md path is missing, say which in one line and stop."),
+    "stops only without the base, the head or DESIGN.md",
+  );
+  assert.ok(!input.includes("If any of these is missing"), "no stop on any missing input");
+});
+
 test("dev-process asks for design-reviewer on UI branches", () => {
   assert.match(devProcess(), /\bdesign-reviewer\b/);
 });
