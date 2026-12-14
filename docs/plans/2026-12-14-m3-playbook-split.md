@@ -159,7 +159,7 @@ by retyping, then change only heading levels and numbers. Build accounting entri
 - Accounting entry: `{ "line": string, "fate": "cut" | "reworded", "reason": string, "where"?: string }`;
   `where`, required for `reworded`, is a repo path.
 
-- [ ] **Step 1: Write the tests** in `tests/playbook-split.test.mjs`:
+- [x] **Step 1: Write the tests** in `tests/playbook-split.test.mjs`:
   - `the archive is the retired app-build-playbook`: the SHA-256 of `normalise(archive)` is
     `a2cb1fb55b505cc6521f9815fdeb947852b7987c0914683fec20aa9c97234602`.
   - `normalise makes CRLF and LF hash the same`: hashes of `"a\r\nb\r\n"` and `"a\nb\n"` are equal.
@@ -181,13 +181,13 @@ by retyping, then change only heading levels and numbers. Build accounting entri
 
   Run `npm test`. Expect FAIL (the archive is missing). Commit:
   `test(skills): pin the archived playbook and the split check`.
-- [ ] **Step 2: Add the archive.** Copy `~/.claude/skills/app-build-playbook/SKILL.md` to
+- [x] **Step 2: Add the archive.** Copy `~/.claude/skills/app-build-playbook/SKILL.md` to
   `docs/archive/app-build-playbook.md` unchanged. Write `docs/archive/playbook-split.json` as
   `[]`. Write `docs/archive/README.md` (a few lines): the file is the retired
   `app-build-playbook` skill as of 2026-11-20, kept so `tests/playbook-split.test.mjs` can prove
   the split lost nothing; it is never edited (its hash is pinned); `playbook-split.json` records
   each line that was cut or reworded, and why.
-- [ ] **Step 3: Run `npm test`.** Expect PASS. Commit:
+- [x] **Step 3: Run `npm test`.** Expect PASS. Commit:
   `docs(archive): keep the retired playbook for the split check`.
 
 ### Task 2: engineering-rules
@@ -196,7 +196,7 @@ by retyping, then change only heading levels and numbers. Build accounting entri
 `skills/dev-process/references/plan-template.md`, `docs/archive/playbook-split.json`; test
 `tests/playbook-split.test.mjs`, `tests/skills.test.mjs`.
 
-- [ ] **Step 1: Write the tests.**
+- [x] **Step 1: Write the tests.**
   - In `SECTIONS`, map to `engineering-rules`: `(preamble)`, `1. How to work`,
     `2. Keep the records honest`, `3. Design for robustness`,
     `4. Environments, releases, secrets`, `5. Testing and debugging code`,
@@ -209,7 +209,7 @@ by retyping, then change only heading levels and numbers. Build accounting entri
     total).
 
   Run `npm test`. Expect FAIL. Commit: `test(skills): pin the engineering-rules split`.
-- [ ] **Step 2: Move the text.** Create `skills/engineering-rules/SKILL.md`: front matter
+- [x] **Step 2: Move the text.** Create `skills/engineering-rules/SKILL.md`: front matter
   `name: engineering-rules` and the description above; title `# Engineering rules`; archive
   lines 8 to 12 as the intro and line 14's `---`; then §1 (without lines 30 to 35), §2, §3, §4,
   §5, §8, §10 and §12 in that order, renumbered 1 to 8. Add accounting entries (`cut`,
@@ -218,13 +218,13 @@ by retyping, then change only heading levels and numbers. Build accounting entri
   `skills/dev-process/references/plan-template.md` (the plan format's home is dev-process,
   design §5.2). Run `npm test`. Expect PASS. Commit:
   `feat(skills): move the playbook's general rules into engineering-rules`.
-- [ ] **Step 3: Give the plan template what it lacked.** Lines 30 to 35 hold two steps the
+- [x] **Step 3: Give the plan template what it lacked.** Lines 30 to 35 hold two steps the
   template does not: get the decisions and steps reviewed and take the pushback before executing;
   when the work ships, move its gotchas to LESSONS and its finished items out of OPEN-WORK. Add
   both to `plan-template.md`, and "never just run X" to its rule that every step ends in a
   verification. Run `npm test`. Expect PASS. Commit:
   `feat(skills): add the playbook's review and hand-off steps to the plan template`.
-- [ ] **Step 4: Fix the cross-references the move broke.** Intro lines 11 and 12 (the old section
+- [x] **Step 4: Fix the cross-references the move broke.** Intro lines 11 and 12 (the old section
   ranges), line 59 (`(section 6)` → the `ui-design` skill) and line 223 (`(section 10)` →
   section 7). Add a `reworded` entry for each, `where` this skill. Run `npm test` and
   `wc -l skills/engineering-rules/SKILL.md`. Expect PASS and at most 300. Commit:
@@ -235,10 +235,10 @@ by retyping, then change only heading levels and numbers. Build accounting entri
 **Files:** create `skills/ui-design/SKILL.md`; test `tests/playbook-split.test.mjs`,
 `tests/skills.test.mjs`.
 
-- [ ] **Step 1: Write the tests.** Map `6. Design, browser and UI testing` to `ui-design`; add
+- [x] **Step 1: Write the tests.** Map `6. Design, browser and UI testing` to `ui-design`; add
   `the ui-design skill exists`. Run `npm test`. Expect FAIL. Commit:
   `test(skills): pin the ui-design split`.
-- [ ] **Step 2: Move §6** (archive lines 226 to 335) under front matter with the description
+- [x] **Step 2: Move §6** (archive lines 226 to 335) under front matter with the description
   above and the title `# UI design`, its `###` headings becoming `##`. Account for the `## 6.`
   heading if it is not kept as a heading. Run `npm test`. Expect PASS. Commit:
   `feat(skills): move the playbook's UI rules into ui-design`.
@@ -248,21 +248,21 @@ by retyping, then change only heading levels and numbers. Build accounting entri
 **Files:** create `skills/stack-web-cloudflare/SKILL.md`, `skills/stack-expo/SKILL.md`; modify
 `docs/archive/playbook-split.json`; test `tests/playbook-split.test.mjs`, `tests/skills.test.mjs`.
 
-- [ ] **Step 1: Write the tests.** Map `11. Stack notes` to `stack-web-cloudflare` and
+- [x] **Step 1: Write the tests.** Map `11. Stack notes` to `stack-web-cloudflare` and
   `11. Stack notes > Expo and React Native` to `stack-expo`. Add `the stack-web-cloudflare and
   stack-expo skills exist`, and `stack packs say when their versions were checked`: each listed
   pack (`stack-web-cloudflare`, `stack-expo`) matches `/Versions checked on \d{4}-\d{2}-\d{2}/`.
   Run `npm test`. Expect FAIL. Commit: `test(skills): pin the web and Expo stack packs`.
-- [ ] **Step 2: Move §11:** lines 439 to 502 to `stack-web-cloudflare` (title
+- [x] **Step 2: Move §11:** lines 439 to 502 to `stack-web-cloudflare` (title
   `# Web stack: Next.js on Cloudflare`), lines 503 to 534 to `stack-expo` (title
   `# Expo stack`), `###` headings becoming `##`; account for the `## 11. Stack notes` heading
   (`cut`: each pack is its own skill). Run `npm test`. Expect FAIL only on the versions test.
   Commit: `feat(skills): move the playbook's stack notes into two stack packs`.
-- [ ] **Step 3: Add the versions** (decision 10) from
+- [x] **Step 3: Add the versions** (decision 10) from
   [research §8](../research/2026-11-24-process-research.md#8-toolchains-versions-as-of-2026-11-24)
   under `## Versions checked on 2026-11-24`, with a link back to the research record. Run
   `npm test`. Expect PASS. Commit: `feat(skills): add checked tool versions to the web and Expo packs`.
-- [ ] **Step 4: Fix line 451's `(section 3)`** → `(engineering-rules, section 3)`, with a
+- [x] **Step 4: Fix line 451's `(section 3)`** → `(engineering-rules, section 3)`, with a
   `reworded` entry. Run `npm test`. Expect PASS. Commit:
   `fix(skills): point the web pack's cross-reference at engineering-rules`.
 
