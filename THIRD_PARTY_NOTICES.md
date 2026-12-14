@@ -33,3 +33,21 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## skills/react-composition/guidelines.md
+
+- Copied unchanged from `github.com/vercel-labs/agent-skills`, file
+  `skills/composition-patterns/REFERENCE.md`
+- Commit `18e8440f8e9eebe072fe1617bf19af957e942a97`, 2026-12-11
+- Licence: MIT. The repository has no LICENSE file, so no copyright line is given here. The
+  grant is the README's `## License` section, which reads "MIT", and the skill's `SKILL.md`
+  front matter, which reads `license: MIT`.
+
+## skills/react-native-guidelines/guidelines.md
+
+- Copied unchanged from `github.com/vercel-labs/agent-skills`, file
+  `skills/react-native-skills/REFERENCE.md`
+- Commit `18e8440f8e9eebe072fe1617bf19af957e942a97`, 2026-12-11
+- Licence: MIT. The repository has no LICENSE file, so no copyright line is given here. The
+  grant is the README's `## License` section, which reads "MIT", and the skill's `SKILL.md`
+  front matter, which reads `license: MIT`.
