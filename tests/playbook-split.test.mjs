@@ -28,6 +28,8 @@ const SECTIONS = {
   "10. Dev machine (Windows) and Git": "engineering-rules",
   "12. Day-one checklist for a new project": "engineering-rules",
   "6. Design, browser and UI testing": "ui-design",
+  "11. Stack notes": "stack-web-cloudflare",
+  "11. Stack notes > Expo and React Native": "stack-expo",
 };
 
 function normalise(text) {

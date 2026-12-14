@@ -38,6 +38,20 @@ test("the ui-design skill exists", () => {
   assert.ok(skillDirs.includes("ui-design"));
 });
 
+test("the stack-web-cloudflare and stack-expo skills exist", () => {
+  assert.ok(skillDirs.includes("stack-web-cloudflare"));
+  assert.ok(skillDirs.includes("stack-expo"));
+});
+
+const stackPacks = ["stack-web-cloudflare", "stack-expo"];
+
+test("stack packs say when their versions were checked", () => {
+  for (const pack of stackPacks) {
+    const text = readFileSync(path.join(root, "skills", pack, "SKILL.md"), "utf8");
+    assert.match(text, /Versions checked on \d{4}-\d{2}-\d{2}/, pack);
+  }
+});
+
 for (const name of skillDirs) {
   const file = path.join(root, "skills", name, "SKILL.md");
   const text = () => readFileSync(file, "utf8");
