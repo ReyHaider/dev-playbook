@@ -17,7 +17,17 @@ const ARCHIVE_SHA256 = "a2cb1fb55b505cc6521f9815fdeb947852b7987c0914683fec20aa9c
 
 // Section key → the skill folder that must hold it. A `###` subsection without its own key goes
 // where its `##` parent goes.
-const SECTIONS = {};
+const SECTIONS = {
+  "(preamble)": "engineering-rules",
+  "1. How to work": "engineering-rules",
+  "2. Keep the records honest": "engineering-rules",
+  "3. Design for robustness": "engineering-rules",
+  "4. Environments, releases, secrets": "engineering-rules",
+  "5. Testing and debugging code": "engineering-rules",
+  "8. Third-party services": "engineering-rules",
+  "10. Dev machine (Windows) and Git": "engineering-rules",
+  "12. Day-one checklist for a new project": "engineering-rules",
+};
 
 function normalise(text) {
   return text.replace(/\r\n/g, "\n");

@@ -30,6 +30,10 @@ test("the dev-process skill exists", () => {
   assert.ok(skillDirs.includes("dev-process"));
 });
 
+test("the engineering-rules skill exists", () => {
+  assert.ok(skillDirs.includes("engineering-rules"));
+});
+
 for (const name of skillDirs) {
   const file = path.join(root, "skills", name, "SKILL.md");
   const text = () => readFileSync(file, "utf8");
@@ -44,6 +48,10 @@ for (const name of skillDirs) {
     const fm = frontMatter(text());
     const length = fm.description.length + (fm.when_to_use ?? "").length;
     assert.ok(length <= 1536, `${length} characters`);
+  });
+
+  test(`${name}: description says when it loads`, () => {
+    assert.match(frontMatter(text()).description, /\bUse (only )?(when|in)\b/);
   });
 
   test(`${name}: at most 300 lines`, () => {
@@ -105,4 +113,18 @@ for (const file of agentFiles) {
 test("conflict-reviewer can only read", () => {
   const fm = frontMatter(readFileSync(path.join(root, "agents", "conflict-reviewer.md"), "utf8"));
   assert.equal(fm.tools, "Read, Grep, Glob");
+});
+
+// Every skill's and agent's description and when_to_use load on every request.
+test("descriptions fit the always-on budget", () => {
+  const files = [
+    ...skillDirs.map((name) => path.join(root, "skills", name, "SKILL.md")),
+    ...agentFiles.map((file) => path.join(root, "agents", file)),
+  ];
+  let total = 0;
+  for (const file of files) {
+    const fm = frontMatter(readFileSync(file, "utf8"));
+    total += (fm.description ?? "").length + (fm.when_to_use ?? "").length;
+  }
+  assert.ok(total <= 2800, `${total} characters`);
 });
