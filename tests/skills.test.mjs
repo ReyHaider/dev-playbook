@@ -56,6 +56,11 @@ test("the web-interface-guidelines skill exists", () => {
   assert.ok(skillDirs.includes("web-interface-guidelines"));
 });
 
+test("the react-composition and react-native-guidelines skills exist", () => {
+  assert.ok(skillDirs.includes("react-composition"));
+  assert.ok(skillDirs.includes("react-native-guidelines"));
+});
+
 const stackPacks = ["stack-web-cloudflare", "stack-expo", "stack-python"];
 
 test("stack packs say when their versions were checked", () => {

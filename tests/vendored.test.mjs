@@ -19,6 +19,22 @@ const VENDORED = [
     sha256: "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
     licenceFile: "LICENSE",
   },
+  {
+    skill: "react-composition",
+    source: "github.com/vercel-labs/agent-skills",
+    path: "skills/composition-patterns/REFERENCE.md",
+    commit: "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    sha256: "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516",
+    licenceFile: null,
+  },
+  {
+    skill: "react-native-guidelines",
+    source: "github.com/vercel-labs/agent-skills",
+    path: "skills/react-native-skills/REFERENCE.md",
+    commit: "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    sha256: "72996343b8260800fbeb9af63ddaed91f14b65dc547e0922f9f8e9bd72076cbf",
+    licenceFile: null,
+  },
 ];
 
 // Hashes the text with CRLF turned into LF, so a CRLF checkout hashes the same.
@@ -62,6 +78,18 @@ for (const entry of VENDORED) {
     assert.ok(notices.includes(entry.commit));
     assert.ok(notices.includes("MIT"));
   });
+
+  if (!entry.licenceFile) {
+    test(`${skill}: an entry without a licence file says so in the notices`, () => {
+      const notices = read("THIRD_PARTY_NOTICES.md");
+      const heading = `## skills/${skill}/guidelines.md`;
+      const start = notices.indexOf(heading);
+      assert.ok(start >= 0, heading);
+      const next = notices.indexOf("\n## ", start + heading.length);
+      const section = notices.slice(start, next < 0 ? undefined : next);
+      assert.ok(section.includes("no LICENSE file"));
+    });
+  }
 
   if (entry.licenceFile) {
     test(`${skill}: ${entry.licenceFile} is the upstream MIT licence`, () => {
