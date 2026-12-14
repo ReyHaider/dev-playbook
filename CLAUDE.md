@@ -17,6 +17,11 @@ All run from the repo root.
 | `npm test` | Runs the hook and skill tests (`node --test`) |
 | `python -m unittest discover -s tests/tools` | Runs the usage report's tests |
 
+The plugin checks this repo too: `.claude/dev-playbook.json` makes the stop check run both commands
+when a turn ends. It has no `exclude`, because `node --test` cannot leave a file out, so a turn
+that ends on a fresh `test(...)` commit is blocked rather than passed as red by design: land the
+fix commit in the same turn.
+
 ## Rules
 
 - **Node 24 or later, standard library only.** No npm dependencies. Hooks are `.mjs` entry

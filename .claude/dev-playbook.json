@@ -1,0 +1,13 @@
+{
+  "test": "npm test && python -m unittest discover -s tests/tools",
+  "watch": [
+    "/hooks/**",
+    "/tools/**",
+    "/tests/**",
+    "/skills/**",
+    "/agents/**",
+    "/.claude-plugin/**",
+    "/package.json",
+    "/LICENSE"
+  ]
+}
