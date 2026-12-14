@@ -2,7 +2,8 @@
 
 **Date:** 2026-11-24 · **Status:** approved 2026-11-24, decisions D1 to D18 (D4 with the
 context change); D1 changed to a public repo, D19 added and D12 confirmed the same day. M1 shipped
-2026-11-24 ([#1](https://github.com/ReyHaider/dev-playbook/pull/1)). First plan: [M1, plugin core](../plans/2026-11-24-m1-plugin-core.md) ·
+2026-11-24 ([#1](https://github.com/ReyHaider/dev-playbook/pull/1)). M2, the adoption in
+Ticket Router Evals (§5.5), was dropped 2026-12-14 ([open work](../OPEN-WORK.md)). First plan: [M1, plugin core](../plans/2026-11-24-m1-plugin-core.md) ·
 **Evidence:**
 [research record](../research/2026-11-24-process-research.md) (every number in this design
 lives there)
