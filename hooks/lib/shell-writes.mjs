@@ -155,12 +155,13 @@ const STRING_LITERAL = /'([^']*)'|"([^"]*)"|`([^`]*)`/g;
 const commandName = (word) => word.split("/").pop().replace(/\.exe$/i, "").toLowerCase();
 const plain = (args) => args.filter((a) => !a.startsWith("-"));
 
-function relative(candidate, projectDir) {
+// ctx is {rules, projectDir, cwd}: cwd is the folder the command runs in, where relative paths start.
+function relative(candidate, { projectDir, cwd }) {
   const expanded = candidate.replace(
     /^(\$\{CLAUDE_PROJECT_DIR\}|\$CLAUDE_PROJECT_DIR|\$env:CLAUDE_PROJECT_DIR)(?=\/|$)/i,
     () => projectDir.replace(/\\/g, "/"),
   );
-  const rel = toProjectRelative(projectDir, expanded);
+  const rel = toProjectRelative(projectDir, expanded, cwd);
   if (rel === null) return null;
   const clean = rel.replace(/\/+$/, "");
   return clean === "." ? "" : clean;
@@ -168,28 +169,28 @@ function relative(candidate, projectDir) {
 
 // The rule the candidate path breaks, if any. With `tree`, a folder (or the root) that holds a
 // protected path counts as well, for commands that delete, move or restore whole folders.
-function hit(candidate, rules, projectDir, tree) {
-  const rel = relative(candidate, projectDir);
+function hit(candidate, ctx, tree) {
+  const rel = relative(candidate, ctx);
   if (rel === null) return null;
-  const rule = rules.find((r) => (rel !== "" && r.match(rel)) || (tree && r.under(rel)));
+  const rule = ctx.rules.find((r) => (rel !== "" && r.match(rel)) || (tree && r.under(rel)));
   return rule ? { path: rel === "" ? "." : rel, rule: rule.rule } : null;
 }
 
-function firstHit(candidates, rules, projectDir, tree = false) {
+function firstHit(candidates, ctx, tree = false) {
   for (const c of candidates) {
-    const found = hit(c, rules, projectDir, tree);
+    const found = hit(c, ctx, tree);
     if (found) return found;
   }
   return null;
 }
 
 // The files a copy or move writes: into a folder, each source keeps its name there.
-function destinations(dest, sources, projectDir) {
-  const rel = relative(dest, projectDir);
+function destinations(dest, sources, ctx) {
+  const rel = relative(dest, ctx);
   let folder = dest.endsWith("/") || rel === "";
   if (!folder && rel !== null) {
     try {
-      folder = statSync(path.join(projectDir, rel)).isDirectory();
+      folder = statSync(path.join(ctx.projectDir, rel)).isDirectory();
     } catch {
       folder = false;
     }
@@ -199,13 +200,13 @@ function destinations(dest, sources, projectDir) {
 }
 
 // Inline code that mentions a protected path in a string literal and writes something.
-function codeHit(code, rules, projectDir) {
+function codeHit(code, ctx) {
   if (!CODE_WRITES.test(code) && !OPEN_FOR_WRITE.test(code)) return null;
   const literals = [...code.matchAll(STRING_LITERAL)].map((m) => m[1] ?? m[2] ?? m[3]);
-  return firstHit(literals, rules, projectDir);
+  return firstHit(literals, ctx);
 }
 
-function analyse(words, rules, projectDir, depth) {
+function analyse(words, ctx, depth) {
   let w = words;
   for (;;) {
     while (w.length > 0 && /^[A-Za-z_]\w*=/.test(w[0])) w = w.slice(1);
@@ -220,18 +221,18 @@ function analyse(words, rules, projectDir, depth) {
   const args = w.slice(1);
   const paths = plain(args);
 
-  if (REMOVE.has(name)) return firstHit(paths, rules, projectDir, true);
-  if (WRITE.has(name)) return firstHit(paths, rules, projectDir);
+  if (REMOVE.has(name)) return firstHit(paths, ctx, true);
+  if (WRITE.has(name)) return firstHit(paths, ctx);
   if (MOVE.has(name) || COPY.has(name)) {
     const sources = paths.length > 1 ? paths.slice(0, -1) : [];
     const dest = paths.at(-1);
-    const moved = MOVE.has(name) ? firstHit(paths.length > 1 ? sources : paths, rules, projectDir, true) : null;
+    const moved = MOVE.has(name) ? firstHit(paths.length > 1 ? sources : paths, ctx, true) : null;
     if (moved || dest === undefined || paths.length < 2) return moved;
-    return firstHit(destinations(dest, sources, projectDir), rules, projectDir);
+    return firstHit(destinations(dest, sources, ctx), ctx);
   }
   if (name === "sed" || name === "perl") {
     const inPlace = args.some((a) => /^-[^-]*i/.test(a) || a === "--in-place" || a.startsWith("--in-place="));
-    return inPlace ? firstHit(paths, rules, projectDir) : null;
+    return inPlace ? firstHit(paths, ctx) : null;
   }
   if (name === "git") {
     const sub = args.findIndex((a) => GIT_WRITES.has(a));
@@ -239,11 +240,11 @@ function analyse(words, rules, projectDir, depth) {
     const targets = plain(args.slice(sub + 1));
     // git clean with no path cleans the whole tree.
     if (args[sub] === "clean" && targets.length === 0) targets.push(".");
-    return firstHit(targets, rules, projectDir, true);
+    return firstHit(targets, ctx, true);
   }
   if (PYTHON.test(name) || name === "node") {
     const flag = args.findIndex((a) => (PYTHON.test(name) ? a === "-c" : a === "-e" || a === "--eval"));
-    return flag === -1 || flag + 1 >= args.length ? null : codeHit(args[flag + 1], rules, projectDir);
+    return flag === -1 || flag + 1 >= args.length ? null : codeHit(args[flag + 1], ctx);
   }
   if (depth < MAX_DEPTH) {
     let inner = null;
@@ -257,21 +258,22 @@ function analyse(words, rules, projectDir, depth) {
       const flag = args.findIndex((a) => /^-(c|command)$/i.test(a));
       if (flag !== -1) inner = args.slice(flag + 1).join(" ");
     }
-    if (inner) return scan(inner, rules, projectDir, depth + 1);
+    if (inner) return scan(inner, ctx, depth + 1);
   }
   return null;
 }
 
-function scan(command, rules, projectDir, depth) {
+function scan(command, ctx, depth) {
   for (const segment of segments(lex(command))) {
-    const found = firstHit(segment.targets, rules, projectDir) ?? analyse(segment.words, rules, projectDir, depth);
+    const found = firstHit(segment.targets, ctx) ?? analyse(segment.words, ctx, depth);
     if (found) return found;
   }
   return null;
 }
 
-// The first protected path the command writes, as {path, rule}, or null.
-export function findProtectedWrite(command, rules, projectDir) {
+// The first protected path the command writes, as {path, rule}, or null. cwd is the folder the
+// command runs in.
+export function findProtectedWrite(command, rules, projectDir, cwd = projectDir) {
   if (!command || rules.length === 0) return null;
-  return scan(command, rules, projectDir, 0);
+  return scan(command, { rules, projectDir, cwd }, 0);
 }
