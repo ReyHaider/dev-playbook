@@ -17,7 +17,7 @@ description: Notes for Next.js, React, Tailwind, the AI SDK, Cloudflare Workers 
 - Stale `.next/types` breaks typecheck (delete it); CI needs `next typegen` before `tsc`. Typed
   routes reject links to folders that do not exist yet.
 - React's purity lint rejects `Date.now()` in a component body: compute it in a plain function.
-- A module importing `next/navigation` cannot run in a script or a custom worker entry (section 3).
+- A module importing `next/navigation` cannot run in a script or a custom worker entry (engineering-rules, section 3).
   Scripts importing `server-only`: `tsx --conditions=react-server`; if the module also imports
   `next/navigation`, alias `server-only` to its `empty.js` through a `node:module` `registerHooks`
   file instead, as the test config does.
