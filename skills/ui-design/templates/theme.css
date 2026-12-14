@@ -1,0 +1,82 @@
+/*
+ * The design tokens, for Tailwind CSS v4. Copied from the dev-playbook plugin's ui-design
+ * templates (design section 5.8a).
+ *
+ * A web-only project writes its tokens here, by hand: this file is the one source, and
+ * docs/design/DESIGN.md's front matter is generated from it. A project with web and Expo screens
+ * does not edit this file: Style Dictionary generates it, and the Expo theme module, from the
+ * DTCG token files, and CI regenerates both and fails on any difference.
+ *
+ * Each scale's default namespace is reset to initial, so an off-scale class such as text-lg or
+ * rounded-md does not exist, and only the steps below do. Spacing keeps Tailwind's 4px steps.
+ * Font weights, tracking and leading keep their defaults.
+ *
+ * Replace the neutral examples with the product's own scale, and change DESIGN.md with them.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+
+  /* Colours: bg-ground, text-ink and so on. */
+  --color-ground: #fafafa;
+  --color-surface: #ffffff;
+  --color-ink: #18181b;
+  --color-ink-muted: #52525b;
+  --color-ink-subtle: #71717a;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+  --color-on-ink: #ffffff;
+
+  /* Fonts: font-sans, font-mono. */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* Type sizes, each with its line height: text-caption up to text-display. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.75rem;
+  --text-title: 1.5rem;
+  --text-title--line-height: 2rem;
+  --text-display: 1.875rem;
+  --text-display--line-height: 2.25rem;
+
+  /* Radii: rounded-control, rounded-card, rounded-full. */
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows: shadow-card for cards on the page, shadow-raised for menus and popovers. */
+  --shadow-card: 0 1px 2px rgb(24 24 27 / 0.04), 0 8px 24px -12px rgb(24 24 27 / 0.1);
+  --shadow-raised: 0 4px 16px -4px rgb(24 24 27 / 0.16);
+
+  /* Easing: ease-out. */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/*
+ * Tailwind has no namespace for z-index or durations, so they are plain custom properties, used
+ * as z-(--z-dialog) and duration-(--duration-fast). Never a bare z-50 or duration-300.
+ */
+:root {
+  --z-sticky: 10;
+  --z-menu: 20;
+  --z-dialog: 30;
+  --z-toast: 40;
+  --duration-fast: 150ms;
+  --duration-slow: 200ms;
+}
