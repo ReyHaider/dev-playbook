@@ -469,6 +469,21 @@ How it runs:
 - Maestro flows run locally. EAS Workflows only after confirming they stay within the free plan.
 - Accessibility props are checked in review.
 
+As built (M4, [plan](../plans/2026-12-14-m4-front-end-layer.md)): only the plugin side was built;
+the browser-check suite, the DTCG pipeline, the lint rules, visual regression, Lighthouse and
+Maestro wait for the first front-end project (decision 1). Vercel's agent-skills has no LICENSE
+file, so its two skills were copied on its README's and front matter's MIT statement, recorded in
+THIRD_PARTY_NOTICES.md (decision 2). Three skills were vendored: web-interface-guidelines,
+react-composition and react-native-guidelines; react-best-practices waits for the first React
+project (decision 3). The house style came from a client app's design file, written without its
+names (decision 4). web-design-guidelines was taken from its own repo, which has a licence file,
+and is named `web-interface-guidelines` after it (decisions 5 and 7). Two choices change this
+section: the audit script ships as a tested template in `ui-design`, which projects copy, rather
+than first in a project and then a stack pack (decision 9, §5.8b); and `design-reviewer` has
+plain Bash for the Playwright CLI, limited to it by instruction only, since an agent's tools
+cannot scope Bash (decision 13, §5.8e). A native Expo screen meets items 3 and 4 of (f) with its
+Maestro flows and `react-native-guidelines` (Ajlal, 2026-12-14).
+
 ## 6. Decisions for approval (sticky)
 
 D1 to D18 were approved on 2026-11-24. The same day D1 was changed from a private to a public

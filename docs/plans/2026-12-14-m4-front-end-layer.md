@@ -167,7 +167,7 @@ then confirm `sha256sum <dest>` against the environment facts. Never retype or r
 one entry per vendored skill; Task 2 adds two. `sha256Lf(text: string): string` hashes the text
 with CRLF turned into LF.
 
-- [ ] **Step 1: Write the tests.** In `tests/vendored.test.mjs`, with the first `VENDORED` entry
+- [x] **Step 1: Write the tests.** In `tests/vendored.test.mjs`, with the first `VENDORED` entry
   (`web-interface-guidelines`, `github.com/vercel-labs/web-interface-guidelines`, `command.md`,
   `434b7f91364665f2f733b310ec54809bf8f37937`, `d246b026…0234`, `"LICENSE"`). For each entry:
   - `<skill>: guidelines.md matches its pinned hash`: `sha256Lf(file) === entry.sha256`.
@@ -183,9 +183,9 @@ with CRLF turned into LF.
   Plus `sha256Lf hashes CRLF text as its LF form`, and in `tests/skills.test.mjs` the test
   `the web-interface-guidelines skill exists`. Run `npm test`. Expect the new tests to FAIL
   (missing files). Commit: `test(skills): pin the vendored web-interface-guidelines`.
-- [ ] **Step 2: Copy** `command.md` to `guidelines.md` and `LICENSE` to `LICENSE`, as above.
+- [x] **Step 2: Copy** `command.md` to `guidelines.md` and `LICENSE` to `LICENSE`, as above.
   Confirm the hash.
-- [ ] **Step 3: Write `SKILL.md`.** Front matter: `name`, then the exact description. Body, in
+- [x] **Step 3: Write `SKILL.md`.** Front matter: `name`, then the exact description. Body, in
   order:
   - The pin: the source, the file, the full commit and date (2026-10-05), the hash, and the
     licence (MIT, in `LICENSE`; for agent-skills, decision 2's statement).
@@ -207,10 +207,10 @@ with CRLF turned into LF.
       a new record's Add is always enabled (line 45 does not apply; `ui-design` house style);
     - virtualise lists only past a few hundred rows;
     - a project's DESIGN.md and CLAUDE.md win over both these overrides and the guidelines.
-- [ ] **Step 4: Write `THIRD_PARTY_NOTICES.md`:** one section per vendored or adapted file, giving
+- [x] **Step 4: Write `THIRD_PARTY_NOTICES.md`:** one section per vendored or adapted file, giving
   the path here, the source repository and path, the commit and its date, the licence, and the
   licence text with the upstream copyright line, or for agent-skills the statement of decision 2.
-- [ ] **Step 5: Run `npm test`.** Expect all to PASS. Commit:
+- [x] **Step 5: Run `npm test`.** Expect all to PASS. Commit:
   `feat(skills): vendor Vercel's web interface guidelines, pinned`.
 
 ### Task 2: Vendor react-composition and react-native-guidelines
@@ -221,7 +221,7 @@ test `tests/vendored.test.mjs`, `tests/skills.test.mjs`.
 
 **Interfaces (consumes):** `VENDORED` and its per-entry tests from Task 1.
 
-- [ ] **Step 1: Write the tests.** Add two `VENDORED` entries, both from
+- [x] **Step 1: Write the tests.** Add two `VENDORED` entries, both from
   `github.com/vercel-labs/agent-skills` at `18e8440f8e9eebe072fe1617bf19af957e942a97`, with
   `licenceFile: null`: `react-composition` (`skills/composition-patterns/REFERENCE.md`,
   `89e3ddd5…f516`) and `react-native-guidelines` (`skills/react-native-skills/REFERENCE.md`,
@@ -229,8 +229,8 @@ test `tests/vendored.test.mjs`, `tests/skills.test.mjs`.
   section for that skill contains `no LICENSE file`. In `tests/skills.test.mjs`, add
   `the react-composition and react-native-guidelines skills exist`. Run `npm test`. Expect FAIL.
   Commit: `test(skills): pin the vendored React skills`.
-- [ ] **Step 2: Copy both files** and confirm their hashes.
-- [ ] **Step 3: Write both `SKILL.md` files** in Task 1's shape, with the exact descriptions.
+- [x] **Step 2: Copy both files** and confirm their hashes.
+- [x] **Step 3: Write both `SKILL.md` files** in Task 1's shape, with the exact descriptions.
   - `react-native-guidelines` house overrides:
     - a library a rule names that the project lacks is a sticky decision for Ajlal, never a
       reason to add it;
@@ -244,8 +244,8 @@ test `tests/vendored.test.mjs`, `tests/skills.test.mjs`.
   - `react-composition` house overrides: the library rule and the project rule above; patterns
     land in `components/ui`, one component per concept (`ui-design`); React 19 APIs only where
     the project is on React 19.
-- [ ] **Step 4: Add both to `THIRD_PARTY_NOTICES.md`,** with decision 2's statement.
-- [ ] **Step 5: Run `npm test`.** Expect PASS. Commit:
+- [x] **Step 4: Add both to `THIRD_PARTY_NOTICES.md`,** with decision 2's statement.
+- [x] **Step 5: Run `npm test`.** Expect PASS. Commit:
   `feat(skills): vendor Vercel's React composition and React Native rules, pinned`.
 
 ### Task 3: The design audit script
@@ -297,7 +297,7 @@ Output, exactly:
   rule, keeps the other keys, writes the file with 2-space JSON and a final newline, prints
   `design audit: budget written`, and exits 0.
 
-- [ ] **Step 1: Write the tests** in `tests/design-audit.test.mjs`, importing from
+- [x] **Step 1: Write the tests** in `tests/design-audit.test.mjs`, importing from
   `../skills/ui-design/templates/design-audit.mjs`, with
   `const config = { roots: ["src"], uiDirs: ["src/components/ui"], tokenFiles: ["src/app/globals.css"] }`:
   - `countText` counts each rule and ignores its neighbours: `'text-[13px] text-[15px]'` gives
@@ -326,12 +326,12 @@ Output, exactly:
     unchanged; no file returns 1; the first `--write` with no `counts` records them and returns 0.
 
   Run `npm test`. Expect FAIL (no module). Commit: `test(ui-design): the design audit script`.
-- [ ] **Step 2: Implement `design-audit.mjs`** to the interfaces above. A comment at the top says
+- [x] **Step 2: Implement `design-audit.mjs`** to the interfaces above. A comment at the top says
   what it counts, how to run it (`node design-audit.mjs`, `--write`), that it is copied from the
   dev-playbook plugin's `ui-design` templates, and that counts only fall.
-- [ ] **Step 3: Write `design-audit.json`:** `roots` `["src"]`, `uiDirs`
+- [x] **Step 3: Write `design-audit.json`:** `roots` `["src"]`, `uiDirs`
   `["src/components/ui"]`, `tokenFiles` `["src/app/globals.css"]`, and no `counts`.
-- [ ] **Step 4: Run `npm test`.** Expect PASS. Also run
+- [x] **Step 4: Run `npm test`.** Expect PASS. Also run
   `node skills/ui-design/templates/design-audit.mjs` from the repo root and confirm it prints
   `design audit: no design-audit.json here` and exits 1. Commit:
   `feat(ui-design): a design audit script whose counts only fall`.
@@ -341,13 +341,13 @@ Output, exactly:
 **Files:** create `skills/ui-design/templates/DESIGN.md`, `skills/ui-design/templates/theme.css`;
 test `tests/ui-design.test.mjs`.
 
-- [ ] **Step 1: Check Tailwind's theme namespaces.** Read Tailwind's theme-variables page
+- [x] **Step 1: Check Tailwind's theme namespaces.** Read Tailwind's theme-variables page
   (tailwindcss.com/docs/theme) for the version pinned in `stack-web-cloudflare`. Confirm which
   namespaces exist for the spec's scales: colour, type size with line height, radius, shadow,
   font, ease. Note in the execution log that z-index and durations have no namespace. Expect
   `--color-*`, `--text-*`, `--radius-*`, `--shadow-*`, `--inset-shadow-*`, `--drop-shadow-*`,
   `--font-*` and `--ease-*`. If the page differs, log the difference and use the page's names.
-- [ ] **Step 2: Write the tests** in `tests/ui-design.test.mjs`:
+- [x] **Step 2: Write the tests** in `tests/ui-design.test.mjs`:
   - `the DESIGN.md template has the format's front matter`: it starts with `---`, and the front
     matter has `version: alpha`, `name:`, and a YAML comment line containing `generated` and
     `never edit by hand`.
@@ -360,19 +360,19 @@ test `tests/ui-design.test.mjs`.
     `--spacing: initial`.
 
   Run `npm test`. Expect FAIL. Commit: `test(ui-design): the DESIGN.md and theme templates`.
-- [ ] **Step 3: Write `theme.css`.** A header comment says that this is the token source for a
+- [x] **Step 3: Write `theme.css`.** A header comment says that this is the token source for a
   web-only project (design §5.8a), and that a web-plus-Expo project generates it from DTCG files
   instead. Then the resets, then a small neutral example of each scale (greys, 6 type sizes with
   line heights, 3 radii, 2 shadows), and `--z-*` and `--duration-*` as plain custom properties,
   used as `z-(--z-dialog)` and `duration-(--duration-fast)`.
-- [ ] **Step 4: Write `DESIGN.md`.** Front matter: the generated-file comment, `version: alpha`,
+- [x] **Step 4: Write `DESIGN.md`.** Front matter: the generated-file comment, `version: alpha`,
   `name: <Product>`, a one-line `description`, and tokens matching `theme.css`'s examples. Body:
   the twelve sections, each with one or two lines on what goes there, as in the Dosing app's
   file, written neutrally. Layout holds the customer screen, admin list and admin editor templates,
   each with an ASCII wireframe. Definition of done holds §5.8f's six items, with item 4 naming
   `web-interface-guidelines` (decision 7). Decisions holds an
   empty table with the columns `#`, `Decision`, `Ruled by, date`.
-- [ ] **Step 5: Run `npm test`** and expect PASS. Then run
+- [x] **Step 5: Run `npm test`** and expect PASS. Then run
   `npx -y -p @google/design.md@0.4.0 designmd lint skills/ui-design/templates/DESIGN.md` and
   expect JSON reporting 0 errors and 0 warnings. Commit:
   `feat(ui-design): DESIGN.md and theme templates`.
@@ -402,7 +402,7 @@ is the rule's test when it is reviewed:
 | Destructive actions are not on every row: they go on the record, or behind a "…" menu whose deleting item is red and asks in a dialog | a red button on every row (UI audit) |
 | An outside service a page depends on shows its state on that page, read as it opens | a broken connection went unseen for days |
 
-- [ ] **Step 1: Draft `SKILL.md`,** uncommitted, keeping every existing line verbatim except the definition
+- [x] **Step 1: Draft `SKILL.md`,** uncommitted, keeping every existing line verbatim except the definition
   of done, and adding these sections:
   - `## Tokens are the one source` (§5.8a): every scale a token, with Tailwind's namespaces reset
     (`templates/theme.css`); `@theme` as the source for web only, DTCG files plus Style Dictionary
@@ -429,12 +429,12 @@ is the rule's test when it is reviewed:
   - `## Expo` (§5.8g).
   - One line in Checking it: `:target` never matches after an in-app link (a client router
     moves with `pushState`), so highlight a row named in the address instead.
-- [ ] **Step 2: Account for the reworded lines.** Add a `reworded` entry to
+- [x] **Step 2: Account for the reworded lines.** Add a `reworded` entry to
   `docs/archive/playbook-split.json` for each original line Step 1 changed (expect four: the old
   definition of done wraps over archive lines 252 to 255), with `where: "skills/ui-design/SKILL.md"`
   and the reason "replaced by design §5.8f's six-item definition of done (M4)". Run `npm test`
   and expect PASS, the split check included, with `SKILL.md` within 300 lines.
-- [ ] **Step 3: One fresh conflict review, before any commit.** Run the `conflict-reviewer` agent
+- [x] **Step 3: One fresh conflict review, before any commit.** Run the `conflict-reviewer` agent
   with the draft `skills/ui-design/SKILL.md` against `skills/web-interface-guidelines/SKILL.md`,
   `skills/web-interface-guidelines/guidelines.md`, `skills/react-native-guidelines/SKILL.md`,
   `skills/stack-expo/SKILL.md`, `skills/stack-web-cloudflare/SKILL.md`,
@@ -442,7 +442,7 @@ is the rule's test when it is reviewed:
   the owner stops the work here, with nothing committed: put it to Ajlal with options and a
   recommendation. Record the review's result in the execution log. (Reviewing before the test
   commit keeps a stop for a ruling from ending a turn on a red test commit.)
-- [ ] **Step 4: Write the tests** in `tests/ui-design.test.mjs`:
+- [x] **Step 4: Write the tests** in `tests/ui-design.test.mjs`:
   - `ui-design links every template`: each file under `skills/ui-design/templates/` is named in
     `SKILL.md` as `templates/<file>`.
   - `ui-design names the vendored and installed skills`: `web-interface-guidelines`,
@@ -456,7 +456,7 @@ is the rule's test when it is reviewed:
   The tests must fail at their own commit, where `SKILL.md` is still the old one (R1). Confirm it:
   `git stash push -- skills/ui-design/SKILL.md docs/archive/playbook-split.json`, run `npm test`
   and expect the new tests to FAIL, then `git stash pop`. Commit only the test file, by path: `test(ui-design): tokens, checks, house style and the definition of done`.
-- [ ] **Step 5: Run `npm test`** with the draft in place. Expect PASS. Commit `SKILL.md` and
+- [x] **Step 5: Run `npm test`** with the draft in place. Expect PASS. Commit `SKILL.md` and
   `playbook-split.json`: `feat(ui-design): tokens, checks, browser checks, house style and the six-item definition of done`.
 
 ### Task 6: The design-reviewer agent
@@ -464,7 +464,7 @@ is the rule's test when it is reviewed:
 **Files:** create `agents/design-reviewer.md`; modify `skills/dev-process/SKILL.md` (§5),
 `THIRD_PARTY_NOTICES.md`; test `tests/skills.test.mjs`.
 
-- [ ] **Step 1: Write the tests** in `tests/skills.test.mjs`:
+- [x] **Step 1: Write the tests** in `tests/skills.test.mjs`:
   - `the design-reviewer agent exists`.
   - `design-reviewer cannot edit files`: its `tools` is exactly `Read, Grep, Glob, Bash`.
   - `design-reviewer caps screenshots and grades findings`: the body contains `six`, `Blocker`,
@@ -475,10 +475,10 @@ is the rule's test when it is reviewed:
     `OneRedOak/claude-code-workflows` and `29a34c725313c7621f426f838ed31cf482473fb4`.
 
   Run `npm test`. Expect FAIL. Commit: `test(agents): the design-reviewer agent`.
-- [ ] **Step 2: Read OneRedOak's `design-review/design-review-agent.md`** at `29a34c7` (via
+- [x] **Step 2: Read OneRedOak's `design-review/design-review-agent.md`** at `29a34c7` (via
   `gh api`). Take its phases and grading, not its tools (it has Edit and Write) and not its fixed
   widths.
-- [ ] **Step 3: Write `agents/design-reviewer.md`.** Front matter: `name`, the exact description,
+- [x] **Step 3: Write `agents/design-reviewer.md`.** Front matter: `name`, the exact description,
   `tools: Read, Grep, Glob, Bash`, `model: inherit`. Body:
   - **Input:** the branch's base and head, the base URL of a running app, the routes and states
     the branch changed, and the project's browser-check command and DESIGN.md path, or where
@@ -499,12 +499,12 @@ is the rule's test when it is reviewed:
   - **Report:** findings grouped Blocker, High, Medium, Nit, each with its evidence (a
     measurement, or a screenshot and the element, or `file:line`). Then what was not checked, and
     why.
-- [ ] **Step 4: Add to dev-process §5,** after the line on one fresh review per branch: "A branch
+- [x] **Step 4: Add to dev-process §5,** after the line on one fresh review per branch: "A branch
   that changes UI also gets the `design-reviewer` agent in its review session (`ui-design`)."
-- [ ] **Step 5: Credit OneRedOak** in `THIRD_PARTY_NOTICES.md`: the agent is adapted, not copied.
+- [x] **Step 5: Credit OneRedOak** in `THIRD_PARTY_NOTICES.md`: the agent is adapted, not copied.
   Give the source path, commit and date (2026-10-09), and the MIT licence text with its copyright
   line, read from the repo's LICENSE.
-- [ ] **Step 6: Run `npm test`.** Expect PASS. Commit:
+- [x] **Step 6: Run `npm test`.** Expect PASS. Commit:
   `feat(agents): a design reviewer for UI branches`.
 
 ### Task 7: Records and plugin checks
@@ -512,21 +512,21 @@ is the rule's test when it is reviewed:
 **Files:** modify `README.md`, `CLAUDE.md`, `docs/OPEN-WORK.md`,
 `docs/specs/2026-11-24-dev-process-design.md`, this plan's execution log.
 
-- [ ] **Step 1: README and CLAUDE.md** list the three vendored skills, `design-reviewer`, the
+- [x] **Step 1: README and CLAUDE.md** list the three vendored skills, `design-reviewer`, the
   templates and `THIRD_PARTY_NOTICES.md`, and give the always-on figure from Step 4. The README
   states that `design-reviewer` is read-only by instruction only.
-- [ ] **Step 2: OPEN-WORK:** M4 leaves the table. Add one line per item left for the first
+- [x] **Step 2: OPEN-WORK:** M4 leaves the table. Add one line per item left for the first
   front-end project: the Playwright suite, DTCG and Style Dictionary, the front-matter
   generator, ESLint rules, visual regression and Lighthouse, Maestro, the `react-best-practices`
   trim, and the audit's first real budget.
-- [ ] **Step 3: Design §5.8 "As built (M4)":** a short paragraph linking this plan and naming
+- [x] **Step 3: Design §5.8 "As built (M4)":** a short paragraph linking this plan and naming
   decisions 1 to 5, 7, 9 and 13 (the last two change §5.8b and §5.8e), as §5.2 does for M3.
-- [ ] **Step 4: Plugin checks.** Run `claude plugin validate C:/dev/personal/dev-playbook` and
+- [x] **Step 4: Plugin checks.** Run `claude plugin validate C:/dev/personal/dev-playbook` and
   expect no errors. Run `claude plugin details dev-playbook`: expect 11 skills, 2 agents and
   always-on under about 1,000 tokens. If it shows more, shorten descriptions (decision 15) and
   rerun. Run `npm test` and `python -m unittest discover -s tests/tools` and expect both to pass.
   Log every figure.
-- [ ] **Step 5: Try it.** In a new session in a scratch folder holding `src/page.tsx` with one
+- [x] **Step 5: Try it.** In a new session in a scratch folder holding `src/page.tsx` with one
   `<button>`, copy the audit and its JSON in, run `--write` and then the check, and expect
   `design audit: 9 rules within budget`. Add a second `<button>` and expect the rise line and exit
   1. Ask Claude to review that file's UI and confirm that `web-interface-guidelines` loads. Log
@@ -569,3 +569,11 @@ depends on the templates until it copies them, and a copy keeps working without 
 | Date | Task | Evidence (command and result) | Notes |
 |---|---|---|---|
 | 2026-12-14 | Plan | Conflict review of the plan against the spec, CLAUDE.md, dev-process, the plan template, ui-design and the tests: 10 clear fixes applied; its 3 owner questions settled as decisions 5, 9, 13 (sticky) and 16 | Ajlal approved the plan and all decisions, 2026-12-14 |
+| 2026-12-14 | 1 | `npm test` → 368 pass, 0 fail; hash of `guidelines.md` matches the pin | commits `1da9102`, `de97322` |
+| 2026-12-14 | 2 | `npm test` → 387 pass, 0 fail; both hashes match their pins | commits `a66ef0b`, `933840f` |
+| 2026-12-14 | 3 | `npm test` → 404 pass, 0 fail; `node skills/ui-design/templates/design-audit.mjs` in the repo root → `design audit: no design-audit.json here`, exit 1 | commits `7f17142`, `7c5254c`. Beyond the brief: `main` also refuses a malformed config and a missing root; `arbitrary-shadow` also counts `drop-shadow-[` and `inset-shadow-[` |
+| 2026-12-14 | 4 | Tailwind's theme page (v4.3; `stack-web-cloudflare` pins no Tailwind version): `--color`, `--text`, `--radius`, `--shadow`, `--inset-shadow`, `--drop-shadow`, `--font`, `--ease` as expected, and the defaults also hold `--text-shadow-*`, reset too; z-index and durations have no namespace. `npm test` → 408 pass; `designmd lint` @0.4.0 → 0 errors, 0 warnings | commits `2a4a8c9`, `88c7b43`. DESIGN.md's front matter gained spacing and three small components to clear the orphaned-token warnings |
+| 2026-12-14 | 5 | `conflict-reviewer` on the draft: 9 conflicts, 4 omissions. Clear fixes applied (a colour-transition override in web-interface-guidelines, placeholder ending, text scaling, `Pressable` in `components/ui`, DoD item 1 as §5.8f, figures, omissions); #2, #5b and #6 settled by §5.8c without changing archive lines; #7 put to Ajlal. With the old `SKILL.md` stashed, `npm test` → 5 new tests fail; with the draft, 413 pass | Ajlal, 2026-12-14: a native Expo screen meets DoD items 3 and 4 with its Maestro flows and `react-native-guidelines`. Commits `b871f8a`, `ea75a97`; 241 lines |
+| 2026-12-14 | 6 | `node --test tests/skills.test.mjs` → 5 new tests fail; then `npm test` → 419 pass, 0 fail | commits `863a097`, `4ea587b`. The agent's phase 3 uses `react-native-guidelines` on a native screen (Task 5's ruling) |
+| 2026-12-14 | 7 | `claude plugin validate` → passed, one warning (no icon); `claude plugin details dev-playbook` → 11 skills, 2 agents, always-on about 979 tokens; descriptions 2,451 of 2,800 characters; `npm test` → 419 pass; `python -m unittest discover -s tests/tools` → 10 tests OK | |
+| 2026-12-14 | 7 | Try it, in a scratch folder: `--write` → `design audit: budget written`; the check → `design audit: 9 rules within budget`, exit 0; a second `<button>` → `design audit: raw-button rose from 1 to 2 (budget in design-audit.json)`, exit 1. `claude -p "Review the UI of src/page.tsx…"` invoked `dev-playbook:web-interface-guidelines` and `dev-playbook:ui-design` | |
