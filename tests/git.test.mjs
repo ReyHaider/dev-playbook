@@ -92,6 +92,16 @@ test("the fingerprint follows watched files only", () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
+test("the fingerprint covers the extra text it is given, such as the config", () => {
+  const dir = newRepo();
+  write(dir, "a.py", "x = 1\n");
+  commit(dir, "feat: start", ["a.py"]);
+  const first = computeFingerprint(dir, ["*.py"], '{"test":"a"}');
+  assert.equal(computeFingerprint(dir, ["*.py"], '{"test":"a"}'), first, "the same text");
+  assert.notEqual(computeFingerprint(dir, ["*.py"], '{"test":"b"}'), first, "other text");
+  rmSync(dir, { recursive: true, force: true });
+});
+
 test("a new commit to a watched file changes the fingerprint", () => {
   const dir = newRepo();
   write(dir, "a.py", "x = 1\n");
