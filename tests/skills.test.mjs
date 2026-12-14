@@ -30,6 +30,57 @@ test("the dev-process skill exists", () => {
   assert.ok(skillDirs.includes("dev-process"));
 });
 
+test("the engineering-rules skill exists", () => {
+  assert.ok(skillDirs.includes("engineering-rules"));
+});
+
+test("the ui-design skill exists", () => {
+  assert.ok(skillDirs.includes("ui-design"));
+});
+
+test("the stack-web-cloudflare and stack-expo skills exist", () => {
+  assert.ok(skillDirs.includes("stack-web-cloudflare"));
+  assert.ok(skillDirs.includes("stack-expo"));
+});
+
+test("the llm-features and client-work skills exist", () => {
+  assert.ok(skillDirs.includes("llm-features"));
+  assert.ok(skillDirs.includes("client-work"));
+});
+
+test("the stack-python skill exists", () => {
+  assert.ok(skillDirs.includes("stack-python"));
+});
+
+const stackPacks = ["stack-web-cloudflare", "stack-expo", "stack-python"];
+
+test("stack packs say when their versions were checked", () => {
+  for (const pack of stackPacks) {
+    const text = readFileSync(path.join(root, "skills", pack, "SKILL.md"), "utf8");
+    assert.match(text, /Versions checked on \d{4}-\d{2}-\d{2}/, pack);
+  }
+});
+
+// An editing tool once wrote these escapes into files as the raw, invisible characters.
+const INVISIBLE = /[\u2028\u2029\ufeff\u200b]/;
+
+function markdownUnder(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...markdownUnder(full));
+    else if (entry.name.endsWith(".md")) out.push(full);
+  }
+  return out;
+}
+
+test("no skill holds a raw invisible character", () => {
+  const offenders = markdownUnder(path.join(root, "skills")).filter((file) =>
+    INVISIBLE.test(readFileSync(file, "utf8")),
+  );
+  assert.deepEqual(offenders, []);
+});
+
 for (const name of skillDirs) {
   const file = path.join(root, "skills", name, "SKILL.md");
   const text = () => readFileSync(file, "utf8");
@@ -44,6 +95,10 @@ for (const name of skillDirs) {
     const fm = frontMatter(text());
     const length = fm.description.length + (fm.when_to_use ?? "").length;
     assert.ok(length <= 1536, `${length} characters`);
+  });
+
+  test(`${name}: description says when it loads`, () => {
+    assert.match(frontMatter(text()).description, /\bUse (only )?(when|in)\b/);
   });
 
   test(`${name}: at most 300 lines`, () => {
@@ -105,4 +160,39 @@ for (const file of agentFiles) {
 test("conflict-reviewer can only read", () => {
   const fm = frontMatter(readFileSync(path.join(root, "agents", "conflict-reviewer.md"), "utf8"));
   assert.equal(fm.tools, "Read, Grep, Glob");
+});
+
+// Every skill's and agent's description and when_to_use load on every request.
+test("descriptions fit the always-on budget", () => {
+  const files = [
+    ...skillDirs.map((name) => path.join(root, "skills", name, "SKILL.md")),
+    ...agentFiles.map((file) => path.join(root, "agents", file)),
+  ];
+  let total = 0;
+  for (const file of files) {
+    const fm = frontMatter(readFileSync(file, "utf8"));
+    total += (fm.description ?? "").length + (fm.when_to_use ?? "").length;
+  }
+  assert.ok(total <= 2800, `${total} characters`);
+});
+
+test("no skill or agent names app-build-playbook", () => {
+  const files = [...markdownUnder(path.join(root, "skills")), ...markdownUnder(path.join(root, "agents"))];
+  const offenders = files.filter((file) => readFileSync(file, "utf8").includes("app-build-playbook"));
+  assert.deepEqual(offenders, []);
+});
+
+const playbookSkills = [
+  "engineering-rules",
+  "ui-design",
+  "llm-features",
+  "client-work",
+  "stack-python",
+  "stack-web-cloudflare",
+  "stack-expo",
+];
+
+test("dev-process names each playbook skill", () => {
+  const missing = playbookSkills.filter((skill) => !new RegExp(`\\b${skill}\\b`).test(devProcess()));
+  assert.deepEqual(missing, []);
 });

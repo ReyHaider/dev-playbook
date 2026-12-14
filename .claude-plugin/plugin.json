@@ -1,7 +1,7 @@
 {
   "name": "dev-playbook",
   "version": "0.1.0",
-  "description": "Ajlal's development process: session rules, test-first checks, and hooks that enforce them",
+  "description": "Ajlal's development process and engineering rules: session rules, test-first checks, hooks that enforce them, and rules per stack",
   "author": {
     "name": "ReyHaider"
   },
