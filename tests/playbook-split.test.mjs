@@ -27,6 +27,7 @@ const SECTIONS = {
   "8. Third-party services": "engineering-rules",
   "10. Dev machine (Windows) and Git": "engineering-rules",
   "12. Day-one checklist for a new project": "engineering-rules",
+  "6. Design, browser and UI testing": "ui-design",
 };
 
 function normalise(text) {

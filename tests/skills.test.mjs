@@ -34,6 +34,10 @@ test("the engineering-rules skill exists", () => {
   assert.ok(skillDirs.includes("engineering-rules"));
 });
 
+test("the ui-design skill exists", () => {
+  assert.ok(skillDirs.includes("ui-design"));
+});
+
 for (const name of skillDirs) {
   const file = path.join(root, "skills", name, "SKILL.md");
   const text = () => readFileSync(file, "utf8");
