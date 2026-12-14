@@ -35,8 +35,8 @@ From [the process research, section 8](../../docs/research/2026-11-24-process-re
 
 ## Data and contracts
 - **Split JSONL on `"\n"` only, and drop a trailing `"\r"`.** `str.splitlines()` also splits on
-  U+2028, U+2029 and NEL, which JSON allows raw inside strings, so a valid record loaded as two
-  broken lines.
+  U+2028, U+2029 and NEL, which JSON allows raw inside strings, so a valid record could load as
+  two broken lines (caught in review).
 - **Give a non-empty string a JSON Schema `pattern` of `\S`, and test that the published contract
   rejects what the code rejects.** Pydantic's exported schema accepted `"  "`, which the model
   rejects after stripping: a schema cannot strip.
@@ -48,7 +48,7 @@ From [the process research, section 8](../../docs/research/2026-11-24-process-re
 - **Import at module level in a Python Worker; keep heavy SDKs out of Workers.** Imports inside a
   request handler cost up to 1.5 s of CPU for every new copy of the Worker, and importing Google's
   SDK was stopped at 1.9 s ("exceeded CPU time limit"). Module-level imports are snapshotted at
-  deploy: the same call then used 18 ms typical.
+  deploy: a v3-sized call then used 18 ms typical.
 - **Set a timeout on every model call.** Google's Python SDK has none by default: one free-tier
   call hung for 8 minutes.
 - **Scripts that print model output call `sys.stdout.reconfigure(encoding="utf-8")`.** Printing
