@@ -167,7 +167,13 @@ const UV_RUN_SHORT_VALUE = /^-[A-Za-z]*[wifPCp]$/;
 const uvRunValue = (flag) => UV_RUN_VALUES.has(flag) || UV_RUN_SHORT_VALUE.test(flag);
 const noValue = () => false;
 const PYTHON = /^(python[\d.]*|py)$/;
-const CODE_WRITES = /write|append|unlink|rmtree|rmSync|\.rm\(|remove\(|rename/;
+const CODE_WRITES = /write|append|unlink|rmtree|rmSync|\.rm\(|remove\(|rename|move\(/;
+// Writing to standard output or error writes no file.
+const STREAM_WRITE = /\b(?:sys|process)\.(?:stdout|stderr)(?:\.buffer)?\.write\w*/g;
+// A copy writes only its second argument: shutil.copy, copy2, copyfile and copytree in Python,
+// copyFile, copyFileSync, cp and cpSync in Node. Groups 1 to 3 hold a literal source, 4 to 6 the
+// destination.
+const COPY_CALL = /\b(?:copy\w*|cp(?:Sync)?)\(\s*(?:'([^']*)'|"([^"]*)"|`([^`]*)`|[^,()'"`]+)\s*,\s*(?:'([^']*)'|"([^"]*)"|`([^`]*)`)/g;
 const OPEN_FOR_WRITE = /open\(\s*[^,()]+,\s*(?:mode\s*=\s*)?['"][rbt]*[wax+]|\.open\(\s*['"][rbt]*[wax+]/;
 const STRING_LITERAL = /'([^']*)'|"([^"]*)"|`([^`]*)`/g;
 
@@ -233,11 +239,21 @@ function destinations(dest, sources, ctx) {
   return sources.map((s) => `${dest.replace(/\/+$/, "")}/${s.replace(/\/+$/, "").split("/").pop()}`);
 }
 
-// Inline code that mentions a protected path in a string literal and writes something.
+// Inline code that mentions a protected path in a string literal and writes something, or that
+// copies onto a protected path.
 function codeHit(code, ctx) {
-  if (!CODE_WRITES.test(code) && !OPEN_FOR_WRITE.test(code)) return null;
-  const literals = [...code.matchAll(STRING_LITERAL)].map((m) => m[1] ?? m[2] ?? m[3]);
-  return firstHit(literals, ctx);
+  const writes = code.replace(STREAM_WRITE, "");
+  if (CODE_WRITES.test(writes) || OPEN_FOR_WRITE.test(writes)) {
+    const literals = [...code.matchAll(STRING_LITERAL)].map((m) => m[1] ?? m[2] ?? m[3]);
+    const found = firstHit(literals, ctx);
+    if (found) return found;
+  }
+  for (const m of code.matchAll(COPY_CALL)) {
+    const source = m[1] ?? m[2] ?? m[3];
+    const found = firstHit(destinations(m[4] ?? m[5] ?? m[6], source === undefined ? [] : [source], ctx), ctx);
+    if (found) return found;
+  }
+  return null;
 }
 
 function analyse(words, ctx, depth) {
