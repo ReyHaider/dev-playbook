@@ -101,6 +101,18 @@ test("countText matches uiDirs and tokenFiles on any separator", () => {
   assert.equal(count("hex-colour", "color: #1f1b21;", "src\\app\\globals.css"), 0);
 });
 
+test("countText counts nothing inside comments", () => {
+  assert.equal(count("hex-colour", "// fixes #123"), 0);
+  assert.equal(count("hex-colour", "/* see #1234 */"), 0);
+  assert.equal(count("raw-button", "{/* <button>old</button> */}"), 0);
+  assert.equal(count("hex-colour", "a { color: red; } /* #fff */", "src/app/x.css"), 0);
+  // A URL's "//" is not a comment, and a line comment holding "/*" ends at its line.
+  assert.equal(count("hex-colour", 'const u = "https://x.dev"; const c = "#fff";'), 1);
+  assert.equal(count("hex-colour", '// a /* b\nconst c = "#fff";'), 1);
+  // CSS has no line comments: "//" in url() is not one.
+  assert.equal(count("hex-colour", "a { background: url(//cdn.x/y.png); color: #fff; }", "src/app/x.css"), 1);
+});
+
 const everything = [
   "text-[13px] rounded-[10px] shadow-[0_1px_2px_#000] bg-[#fff] transition-all",
   '<button type="button"> <div className="x" onClick={go}> fontSize: 14 <Pressable>',
@@ -121,6 +133,11 @@ test("auditTree sums files, skips node_modules, and matches uiDirs on any separa
   });
   // Built with path.join, as a Windows checkout gives it; config keeps "/".
   assert.equal(auditTree(path.join(dir), config)["raw-button"], 1);
+});
+
+test("auditTree counts a file under two overlapping roots once", (t) => {
+  const dir = project(t, { "src/a.tsx": "<button>", "src/app/b.tsx": "<button>" });
+  assert.equal(auditTree(dir, { ...config, roots: ["src", "src/app"] })["raw-button"], 2);
 });
 
 test("compare sorts rises, falls, missing and unknown rules", () => {
