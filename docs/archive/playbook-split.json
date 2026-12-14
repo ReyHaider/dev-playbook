@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "line": "name: app-build-playbook",
+    "fate": "cut",
+    "reason": "The old skill's front matter; each new skill has its own name and description."
+  },
+  {
+    "line": "description: Ajlal's engineering playbook, learnt shipping a production web app, its admin panel and a companion mobile app (with an LLM assistant) to real customers. How to plan (runbooks, decision tiers, reviewable increments), keep docs honest, design for robustness (fail closed, structural invariants, append-only audit data), release safely (CI-only deploys, staging/production separation, migrations, destructive SQL), test and debug (unit, DB, e2e, live LLM eval, assertions that can fail, slow versus broken), design and check UI (a design system from day one, screenshot width matrix, every state, measure don't guess, CSS gotchas), build LLM features with guardrails, integrate third-party services, set up the dev machine and Git accounts, build an Expo app, and work with clients. Use when starting a new project, writing a plan or runbook, setting up CI, tests or deploys, designing, building or reviewing UI, adding an LLM feature, integrating an outside service, building a mobile app, or doing anything destructive to data.",
+    "fate": "cut",
+    "reason": "The old skill's front matter; each new skill has its own name and description."
+  },
+  {
+    "line": "# App build playbook",
+    "fate": "cut",
+    "reason": "The old skill's title; each new skill has its own title."
+  },
+  {
+    "line": "- **Plan in a runbook, written just before the work** (not weeks ahead, it goes stale):",
+    "fate": "reworded",
+    "reason": "The plan format lives in dev-process (design section 5.2); its review and hand-off steps were added to the plan template.",
+    "where": "skills/dev-process/references/plan-template.md"
+  },
+  {
+    "line": "preconditions (verified) · environment facts (with the command that checked them) · decisions",
+    "fate": "reworded",
+    "reason": "The plan format lives in dev-process (design section 5.2); its review and hand-off steps were added to the plan template.",
+    "where": "skills/dev-process/references/plan-template.md"
+  },
+  {
+    "line": "table (choice, alternatives, why) · numbered steps, **each with a verification** (\"run X and",
+    "fate": "reworded",
+    "reason": "The plan format lives in dev-process (design section 5.2); its review and hand-off steps were added to the plan template.",
+    "where": "skills/dev-process/references/plan-template.md"
+  },
+  {
+    "line": "confirm Y\", never just \"run X\") · known pitfalls · rollback · execution log filled in as you go.",
+    "fate": "reworded",
+    "reason": "The plan format lives in dev-process (design section 5.2); its review and hand-off steps were added to the plan template.",
+    "where": "skills/dev-process/references/plan-template.md"
+  },
+  {
+    "line": "Get the decisions and steps reviewed, take the pushback, then execute. When it ships, move its",
+    "fate": "reworded",
+    "reason": "The plan format lives in dev-process (design section 5.2); its review and hand-off steps were added to the plan template.",
+    "where": "skills/dev-process/references/plan-template.md"
+  },
+  {
+    "line": "gotchas to LESSONS and its finished items out of OPEN-WORK.",
+    "fate": "reworded",
+    "reason": "The plan format lives in dev-process (design section 5.2); its review and hand-off steps were added to the plan template.",
+    "where": "skills/dev-process/references/plan-template.md"
+  }
+]
