@@ -146,6 +146,8 @@ const WRITE = new Set([
 // These move every argument but the last into the last; that copy only the last.
 const MOVE = new Set(["mv", "move", "move-item", "mi"]);
 const COPY = new Set(["cp", "copy", "copy-item", "cpi"]);
+// PowerShell's -Destination, or a prefix of it such as -Dest, with its value next or after ":".
+const DESTINATION = /^-(des[a-z]*)(?::(.*))?$/i;
 const GIT_WRITES = new Set(["checkout", "restore", "rm", "mv", "clean"]);
 const PYTHON = /^(python[\d.]*|py)$/;
 const CODE_WRITES = /write|append|unlink|rmtree|rmSync|\.rm\(|remove\(|rename/;
@@ -182,6 +184,21 @@ function firstHit(candidates, ctx, tree = false) {
     if (found) return found;
   }
   return null;
+}
+
+// A copy or move's sources and its destination. A named -Destination may stand anywhere, even
+// before the sources; otherwise the last path is the destination.
+function copyArgs(args) {
+  for (let i = 0; i < args.length; i++) {
+    const m = DESTINATION.exec(args[i]);
+    if (!m || !"destination".startsWith(m[1].toLowerCase())) continue;
+    const inline = m[2] !== undefined;
+    const rest = [...args.slice(0, i), ...args.slice(i + (inline ? 1 : 2))];
+    return { dest: inline ? m[2] : args[i + 1], sources: plain(rest) };
+  }
+  const paths = plain(args);
+  if (paths.length < 2) return { dest: undefined, sources: paths };
+  return { dest: paths.at(-1), sources: paths.slice(0, -1) };
 }
 
 // The files a copy or move writes: into a folder, each source keeps its name there.
@@ -224,10 +241,9 @@ function analyse(words, ctx, depth) {
   if (REMOVE.has(name)) return firstHit(paths, ctx, true);
   if (WRITE.has(name)) return firstHit(paths, ctx);
   if (MOVE.has(name) || COPY.has(name)) {
-    const sources = paths.length > 1 ? paths.slice(0, -1) : [];
-    const dest = paths.at(-1);
-    const moved = MOVE.has(name) ? firstHit(paths.length > 1 ? sources : paths, ctx, true) : null;
-    if (moved || dest === undefined || paths.length < 2) return moved;
+    const { dest, sources } = copyArgs(args);
+    const moved = MOVE.has(name) ? firstHit(sources, ctx, true) : null;
+    if (moved || dest === undefined) return moved;
     return firstHit(destinations(dest, sources, ctx), ctx);
   }
   if (name === "sed" || name === "perl") {
