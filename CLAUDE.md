@@ -1,8 +1,10 @@
 # dev-playbook
 
 A personal Claude Code plugin that holds Ajlal's development process: the `dev-process` skill,
-the `conflict-reviewer` agent, hooks that enforce the checks (stop check, protected paths,
-formatter, session notice) and a usage report.
+the engineering-rules skills (`engineering-rules`, `ui-design`, `llm-features`, `client-work`,
+and the stack packs `stack-python`, `stack-web-cloudflare`, `stack-expo`), the
+`conflict-reviewer` agent, hooks that enforce the checks (stop check, protected paths, formatter,
+session notice) and a usage report.
 
 - Design: [docs/specs/2026-11-24-dev-process-design.md](docs/specs/2026-11-24-dev-process-design.md)
 - Plans, one per milestone: [docs/plans/](docs/plans/)

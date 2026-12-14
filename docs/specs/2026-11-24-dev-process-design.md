@@ -3,7 +3,8 @@
 **Date:** 2026-11-24 · **Status:** approved 2026-11-24, decisions D1 to D18 (D4 with the
 context change); D1 changed to a public repo, D19 added and D12 confirmed the same day. M1 shipped
 2026-11-24 ([#1](https://github.com/ReyHaider/dev-playbook/pull/1)). M2, the adoption in
-Ticket Router Evals (§5.5), was dropped 2026-12-14 ([open work](../OPEN-WORK.md)). First plan: [M1, plugin core](../plans/2026-11-24-m1-plugin-core.md) ·
+Ticket Router Evals (§5.5), was dropped 2026-12-14 ([open work](../OPEN-WORK.md)). M3, the playbook split (§5.2), built on
+[its plan](../plans/2026-12-14-m3-playbook-split.md). First plan: [M1, plugin core](../plans/2026-11-24-m1-plugin-core.md) ·
 **Evidence:**
 [research record](../research/2026-11-24-process-research.md) (every number in this design
 lives there)
@@ -126,6 +127,12 @@ depend on a plugin outside it.
 - The toolchain defaults from research §8 go into the stack packs, with the date they were checked.
 - The old `~/.claude/skills/app-build-playbook` is retired only after the split is verified, and
   references to it (Ticket Router Evals' CLAUDE.md) are updated in the same change.
+
+As built (M3, [plan](../plans/2026-12-14-m3-playbook-split.md)): the split ran before any pilot
+(decision 1), since the pilot project was dropped. `stack-python` came from Ticket Router Evals'
+LESSONS and research §8's versions, because the Python setup it was to be extracted from was
+never built (decision 2). Ticket Router Evals' CLAUDE.md was left unchanged while that project is
+dormant (decision 3; [open work](../OPEN-WORK.md)).
 
 ### 5.3 Layer 3: the dev-process skill
 

@@ -6,6 +6,9 @@ that enforce them.
 It holds:
 
 - the `dev-process` skill: how work is sized, planned, built, tested and reviewed;
+- the engineering rules, one skill per area, each loaded when its description matches the work:
+  `engineering-rules` (any stack), `ui-design`, `llm-features`, `client-work`, and the stack
+  packs `stack-python`, `stack-web-cloudflare` and `stack-expo`;
 - the `conflict-reviewer` agent: checks a draft rule document or spec against named files;
 - hooks: a stop check that blocks a finished turn while checks fail, protected paths for shell
   commands, an optional formatter, and a session notice;
