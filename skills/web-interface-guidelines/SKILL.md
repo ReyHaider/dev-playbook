@@ -44,4 +44,6 @@ They win where they disagree with `guidelines.md`.
 - Save stays disabled until something changes, with "No changes to save" shown beside it, while a
   new record's Add is always enabled (line 45 does not apply; `ui-design` house style).
 - Virtualise lists only past a few hundred rows (line 86's 50 does not apply).
+- Colour may animate as well as transform and opacity (line 54), for 150 to 200 ms, never with
+  `transition-all` (`ui-design`).
 - A project's DESIGN.md and CLAUDE.md win over both these overrides and the guidelines.

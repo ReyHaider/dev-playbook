@@ -201,9 +201,9 @@ consequence, not the mechanics), and any words or punctuation the product avoids
 
 ## Accessibility
 
-Contrast, visible focus, target sizes (44px on customer screens), names for icon-only buttons,
-heading order, and motion (colour, opacity and transform only, never `transition-all`, reduced
-motion respected).
+Contrast, visible focus, target sizes (at least 44px; the browser checks assert it on customer
+screens), names for icon-only buttons, heading order, and motion (colour, opacity and transform
+only, never `transition-all`, reduced motion respected).
 
 ## Definition of done
 

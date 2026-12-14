@@ -94,5 +94,29 @@
     "line": "## 9. Clients",
     "fate": "cut",
     "reason": "The section heading; the skill has its own title, Client work."
+  },
+  {
+    "line": "- **Definition of done for a screen:** built from the system's components (any deviation written",
+    "fate": "reworded",
+    "reason": "Replaced by design section 5.8f's six-item definition of done (M4).",
+    "where": "skills/ui-design/SKILL.md"
+  },
+  {
+    "line": "into DESIGN.md first) · an interface-guidelines review of the changed files · screenshots of",
+    "fate": "reworded",
+    "reason": "Replaced by design section 5.8f's six-item definition of done (M4).",
+    "where": "skills/ui-design/SKILL.md"
+  },
+  {
+    "line": "every state across the width matrix · the edge check with every panel open · a real browser pass",
+    "fate": "reworded",
+    "reason": "Replaced by design section 5.8f's six-item definition of done (M4).",
+    "where": "skills/ui-design/SKILL.md"
+  },
+  {
+    "line": "of the flow.",
+    "fate": "reworded",
+    "reason": "Replaced by design section 5.8f's six-item definition of done (M4).",
+    "where": "skills/ui-design/SKILL.md"
   }
 ]
