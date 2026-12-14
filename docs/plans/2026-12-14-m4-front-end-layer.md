@@ -531,7 +531,7 @@ is the rule's test when it is reviewed:
   `design audit: 9 rules within budget`. Add a second `<button>` and expect the rise line and exit
   1. Ask Claude to review that file's UI and confirm that `web-interface-guidelines` loads. Log
   both.
-- [ ] **Step 6: Commit** `docs: record M4's front-end layer`. Then ask Ajlal before pushing or
+- [x] **Step 6: Commit** `docs: record M4's front-end layer`. Then ask Ajlal before pushing or
   opening the pull request; after merge, run the usage report for the M4 sessions
   (`python tools/usage_report.py <transcripts_dir> --since 2026-12-14`) and log it.
 
@@ -577,3 +577,5 @@ depends on the templates until it copies them, and a copy keeps working without 
 | 2026-12-14 | 6 | `node --test tests/skills.test.mjs` → 5 new tests fail; then `npm test` → 419 pass, 0 fail | commits `863a097`, `4ea587b`. The agent's phase 3 uses `react-native-guidelines` on a native screen (Task 5's ruling) |
 | 2026-12-14 | 7 | `claude plugin validate` → passed, one warning (no icon); `claude plugin details dev-playbook` → 11 skills, 2 agents, always-on about 979 tokens; descriptions 2,451 of 2,800 characters; `npm test` → 419 pass; `python -m unittest discover -s tests/tools` → 10 tests OK | |
 | 2026-12-14 | 7 | Try it, in a scratch folder: `--write` → `design audit: budget written`; the check → `design audit: 9 rules within budget`, exit 0; a second `<button>` → `design audit: raw-button rose from 1 to 2 (budget in design-audit.json)`, exit 1. `claude -p "Review the UI of src/page.tsx…"` invoked `dev-playbook:web-interface-guidelines` and `dev-playbook:ui-design` | |
+| 2026-12-14 | 7 | PR #10: both CI checks passed; merged as `7d46d5c`. The plan's fresh whole-branch review session was not run: Ajlal asked to merge at once | |
+| 2026-12-14 | 7 | `python tools/usage_report.py <transcripts_dir> --since 2026-12-14`, M4's three sessions, picked by commit times: think `6f239872`, 41 calls, $4.91 main + $0.65 subagents, context avg 154k, max 217k; build 1 `24f5736e` (Tasks 1 to 3), 28 calls, $1.93, avg 95k; build 2 `75dc2bff` (Tasks 4 to 7, to the merge), 85 calls, $4.89 main + $0.63 subagents, avg 143k, max 195k. M4: $11.73 main, $1.28 subagents | Every session ran on Opus 5.5: build 1 was planned for Sonnet 5.5. No M3 figures were logged, so there is no comparison. Build 2's re-reading share was 49% |
