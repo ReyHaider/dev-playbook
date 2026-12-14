@@ -175,3 +175,24 @@ test("descriptions fit the always-on budget", () => {
   }
   assert.ok(total <= 2800, `${total} characters`);
 });
+
+test("no skill or agent names app-build-playbook", () => {
+  const files = [...markdownUnder(path.join(root, "skills")), ...markdownUnder(path.join(root, "agents"))];
+  const offenders = files.filter((file) => readFileSync(file, "utf8").includes("app-build-playbook"));
+  assert.deepEqual(offenders, []);
+});
+
+const playbookSkills = [
+  "engineering-rules",
+  "ui-design",
+  "llm-features",
+  "client-work",
+  "stack-python",
+  "stack-web-cloudflare",
+  "stack-expo",
+];
+
+test("dev-process names each playbook skill", () => {
+  const missing = playbookSkills.filter((skill) => !new RegExp(`\\b${skill}\\b`).test(devProcess()));
+  assert.deepEqual(missing, []);
+});
