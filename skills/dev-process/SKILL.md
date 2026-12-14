@@ -96,6 +96,8 @@ repo's checks when a turn ends and something watched has changed:
 - One fresh review per branch, at the end, against the spec and plan: superpowers' final
   whole-branch review when installed, otherwise `/code-review high` in a fresh session. The brief
   always says "correctness only, skip style".
+- A branch that changes UI also gets the `design-reviewer` agent in its review session
+  (`ui-design`).
 - Rule documents: one narrow fresh reviewer per document at draft time, through the
   `conflict-reviewer` agent, given the draft and the files to check it against.
 - The person reviews intent. The pull request's "How it was checked" lists the commands run and

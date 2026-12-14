@@ -9,7 +9,16 @@ It holds:
 - the engineering rules, one skill per area, each loaded when its description matches the work:
   `engineering-rules` (any stack), `ui-design`, `llm-features`, `client-work`, and the stack
   packs `stack-python`, `stack-web-cloudflare` and `stack-expo`;
+- `ui-design`'s templates, which a front-end project copies: a design audit script and its
+  budget file, a DESIGN.md skeleton and a Tailwind v4 theme (`skills/ui-design/templates/`);
+- three skills vendored from Vercel, pinned to a commit and wrapped with house overrides:
+  `web-interface-guidelines`, `react-composition` and `react-native-guidelines`. Their sources
+  and licences are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md);
 - the `conflict-reviewer` agent: checks a draft rule document or spec against named files;
+- the `design-reviewer` agent: reviews a branch that changes UI, from browser-check numbers, a
+  few screenshots and the guidelines. It has Bash for the Playwright CLI and no tool that edits
+  files, but an agent's tools cannot limit Bash to some commands, so it is read-only by
+  instruction only;
 - hooks: a stop check that blocks a finished turn while checks fail, protected paths for shell
   commands, an optional formatter, and a session notice;
 - `tools/usage_report.py`: usage per session from Claude Code transcripts.
@@ -26,7 +35,7 @@ claude plugin install dev-playbook@dev-playbook
 ```
 
 Check it with `claude plugin validate C:/dev/personal/dev-playbook` and
-`claude plugin details dev-playbook`; the always-on cost is about 220 tokens. The stop check's
+`claude plugin details dev-playbook`; the always-on cost is about 980 tokens (11 skills, 2 agents). The stop check's
 state lives in `~/.claude/plugins/data/dev-playbook-dev-playbook/`.
 
 Remove it with `claude plugin uninstall dev-playbook@dev-playbook` and

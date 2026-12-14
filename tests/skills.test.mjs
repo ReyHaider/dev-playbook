@@ -52,6 +52,15 @@ test("the stack-python skill exists", () => {
   assert.ok(skillDirs.includes("stack-python"));
 });
 
+test("the web-interface-guidelines skill exists", () => {
+  assert.ok(skillDirs.includes("web-interface-guidelines"));
+});
+
+test("the react-composition and react-native-guidelines skills exist", () => {
+  assert.ok(skillDirs.includes("react-composition"));
+  assert.ok(skillDirs.includes("react-native-guidelines"));
+});
+
 const stackPacks = ["stack-web-cloudflare", "stack-expo", "stack-python"];
 
 test("stack packs say when their versions were checked", () => {
@@ -195,4 +204,40 @@ const playbookSkills = [
 test("dev-process names each playbook skill", () => {
   const missing = playbookSkills.filter((skill) => !new RegExp(`\\b${skill}\\b`).test(devProcess()));
   assert.deepEqual(missing, []);
+});
+
+// design-reviewer reviews UI branches. It needs Bash for the Playwright CLI, and an agent's tools
+// cannot scope Bash, so it must at least have no tool that edits files.
+const designReviewer = () => readFileSync(path.join(root, "agents", "design-reviewer.md"), "utf8");
+
+test("the design-reviewer agent exists", () => {
+  assert.ok(agentFiles.includes("design-reviewer.md"));
+});
+
+test("design-reviewer cannot edit files", () => {
+  assert.equal(frontMatter(designReviewer()).tools, "Read, Grep, Glob, Bash");
+});
+
+test("design-reviewer caps screenshots and grades findings", () => {
+  const body = designReviewer();
+  for (const text of [
+    "six",
+    "Blocker",
+    "High",
+    "Medium",
+    "Nit",
+    "${CLAUDE_PLUGIN_ROOT}/skills/web-interface-guidelines/guidelines.md",
+  ]) {
+    assert.ok(body.includes(text), text);
+  }
+});
+
+test("dev-process asks for design-reviewer on UI branches", () => {
+  assert.match(devProcess(), /\bdesign-reviewer\b/);
+});
+
+test("THIRD_PARTY_NOTICES.md credits OneRedOak's design review", () => {
+  const notices = readFileSync(path.join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
+  assert.ok(notices.includes("OneRedOak/claude-code-workflows"));
+  assert.ok(notices.includes("29a34c725313c7621f426f838ed31cf482473fb4"));
 });

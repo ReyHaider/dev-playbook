@@ -2,9 +2,13 @@
 
 A personal Claude Code plugin that holds Ajlal's development process: the `dev-process` skill,
 the engineering-rules skills (`engineering-rules`, `ui-design`, `llm-features`, `client-work`,
-and the stack packs `stack-python`, `stack-web-cloudflare`, `stack-expo`), the
-`conflict-reviewer` agent, hooks that enforce the checks (stop check, protected paths, formatter,
-session notice) and a usage report.
+and the stack packs `stack-python`, `stack-web-cloudflare`, `stack-expo`), `ui-design`'s
+templates (a design audit script, DESIGN.md, a Tailwind theme), three skills vendored from
+Vercel (`web-interface-guidelines`, `react-composition`, `react-native-guidelines`; sources in
+`THIRD_PARTY_NOTICES.md`), the `conflict-reviewer` and `design-reviewer` agents, hooks that
+enforce the checks (stop check, protected paths, formatter, session notice) and a usage report.
+Its always-on cost is about 980 tokens (`claude plugin details dev-playbook`, 2026-12-14); keep it
+under about 1,000 by shortening descriptions, not by raising `tests/skills.test.mjs`'s budget.
 
 - Design: [docs/specs/2026-11-24-dev-process-design.md](docs/specs/2026-11-24-dev-process-design.md)
 - Plans, one per milestone: [docs/plans/](docs/plans/)
