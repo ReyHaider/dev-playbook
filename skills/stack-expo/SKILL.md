@@ -37,3 +37,11 @@ description: "Notes for Expo and React Native: the dev server, development build
 - React Query pauses queries, not only mutations, while `onlineManager` says offline: every load
   made offline sat pending with no error. Queries: `networkMode: "always"` with
   `refetchOnReconnect: true`; mutations keep the default.
+
+## Versions checked on 2026-11-24
+
+From [the process research, section 8](../../docs/research/2026-11-24-process-research.md#8-toolchains-versions-as-of-2026-11-24).
+
+| Tool | Version, date | Note |
+|---|---|---|
+| Maestro on EAS Workflows | | Expo end-to-end; EAS free plan: 15 Android and 15 iOS builds, 60 workflow minutes a month |

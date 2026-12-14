@@ -68,3 +68,32 @@ description: Notes for Next.js, React, Tailwind, the AI SDK, Cloudflare Workers 
 - A scratch script outside the repo that imports repo code: name it `.mts` (top-level `await`),
   import repo files by relative path, and load packages with `createRequire("<repo>/package.json")`,
   since bare names resolve from the script's own folder.
+
+## Versions checked on 2026-11-24
+
+From [the process research, section 8](../../docs/research/2026-11-24-process-research.md#8-toolchains-versions-as-of-2026-11-24).
+
+| Tool | Version, date | Note |
+|---|---|---|
+| Biome | 2.6.8, 2026-11-15 | format and basic lint |
+| ESLint, typescript-eslint | 10.15.0, 8.74.0 (Nov 2026) | typed rules such as `no-floating-promises` |
+| TypeScript | 7.0.2, 2026-07-08 | Go compiler; no stable API until 7.1, so typed lint needs a TypeScript 6 install |
+| Vitest | 5.1.1, 2026-11-18 | v8 coverage |
+| @cloudflare/vitest-plugin | 1.9.1, 2026-11-23 | renamed from vitest-pool-workers |
+| PGlite, testcontainers | 0.6.0, 12.2.2 | in-process Postgres, real Postgres |
+| MSW | 3.0.7 | HTTP mocking |
+| Playwright | 1.65.1, 2026-11-13 | sharding; screenshot baselines on Linux CI |
+| @axe-core/playwright | 4.14.0 | accessibility |
+| @lhci/cli | 0.16.1 | performance budgets |
+| StrykerJS | 10.1.1, 2026-10-23 | mutation testing, weekly |
+| fast-check | 4.11.0, 2026-11-21 | property-based tests |
+| knip | 6.48.0 | unused files, exports, dependencies |
+| pnpm | 12.23.0, 2026-11-22 | `minimumReleaseAge` (1 day by default since 11; set 3 to 7 days), `blockExoticSubdeps`, `allowBuilds` |
+| osv-scanner | 2.7.1, 2026-11-09 | lockfile vulnerability scan |
+| squawk | 2.74.0, 2026-11-23 | Postgres migration lint |
+| Renovate | 44.258.2 | `config:best-practices` includes a 3-day release age |
+
+npm in 2025 and 2026: classic tokens revoked (Dec 2025); trusted publishing through OIDC; worm
+outbreaks (Shai-Hulud variants Apr to May 2026; ChainDrop, Aug 2026, 868+ packages released with
+valid provenance), so provenance alone is not enough and a release-age delay is now the main
+defence.
