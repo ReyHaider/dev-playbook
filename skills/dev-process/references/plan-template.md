@@ -13,10 +13,14 @@ Each one is required; write "none" rather than leaving one out.
    with the plan, and any new sticky decision during the work stops it.
 5. **Tasks,** numbered. Each task names the files it creates or changes and, when tasks share
    code, the interfaces it produces and consumes. Each task is a test commit, then one or more
-   code commits. Every step ends in a verification: a command and the result to expect.
+   code commits. Every step ends in a verification: a command and the result to expect ("run X
+   and confirm Y", never just "run X").
 6. **Known pitfalls:** what is likely to go wrong, and what to do about it.
 7. **Rollback:** how to undo the work if it has to come out.
 8. **Execution log:** filled in during the work.
+
+Before executing, get the decisions and steps reviewed and take the pushback. When the work ships,
+move its gotchas to LESSONS and its finished items out of OPEN-WORK.
 
 ## Skeleton
 
