@@ -86,8 +86,8 @@ matching ignores case.
 
 ### What the hooks do
 
-- **Stop check.** When a turn ends and a watched file has changed since the last passing run, it
-  runs `static`, then `test`. A failure blocks the turn with the command and the last 60 lines of
+- **Stop check.** When a turn ends and a watched file or the config has changed since the last
+  passing run, it runs `static`, then `test`. A failure blocks the turn with the command and the last 60 lines of
   its output. After 3 blocks on the same change it lets the turn end with "This is not done". A
   timeout, or a command that cannot start, lets the turn end with a "could not check" warning.
 - **Red by design.** When `HEAD` is a test commit (subject type `test`, only test files) and

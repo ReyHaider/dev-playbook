@@ -78,13 +78,15 @@ function isFile(p) {
   }
 }
 
-// A hash of the watched files as committed in HEAD plus their uncommitted changes.
-export function computeFingerprint(projectDir, watch) {
+// A hash of the watched files as committed in HEAD plus their uncommitted changes, and of extra,
+// text that git may not see, such as the config.
+export function computeFingerprint(projectDir, watch, extra = "") {
   const root = topLevel(projectDir);
   if (root === null) return null;
   const matchers = watch.map((g) => compileGlob(g));
   const watched = (p) => matchers.some((match) => match(p));
   const hash = createHash("sha256");
+  hash.update(`${extra}\0extra\0`);
 
   // ls-tree rejects :(glob) pathspecs, so the tree is listed in full and filtered here.
   if (headSha(root) !== null) {
