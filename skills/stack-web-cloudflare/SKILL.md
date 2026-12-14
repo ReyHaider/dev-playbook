@@ -46,6 +46,16 @@ description: Notes for Next.js, React, Tailwind, the AI SDK, Cloudflare Workers 
   is not an outage.
 - A custom hostname can keep a stale error after its cause is fixed: PATCH it with the same SSL
   settings to re-trigger.
+- **Run wrangler from a folder without `.env`** (the Worker's own folder), and check
+  `wrangler whoami` before deploying. Run from a repo root, wrangler read `.env` on its own and
+  authenticated with the API token in it instead of the browser login; `wrangler logout` then
+  refused to run (Ticket Router Evals, Nov 2026).
+- **Run wrangler from its installed path, and send CLI output to a file.** `npx --yes wrangler`
+  hung twice with no output (pywrangler calls it that way: run `pywrangler sync`, then
+  `node .../wrangler/bin/wrangler.js`); piping wrangler through `| tail` held back its login link
+  until it exited (Ticket Router Evals, Nov 2026).
+- **Set `compatibility_date` to the UTC date.** Cloudflare rejected the local date as "in the
+  future" (Ticket Router Evals, Nov 2026).
 
 ## Cloudflare Stream
 - `thumbnail.jpg?time=1s` answers at once; the default thumbnail 404s for 20 to 40 s.
