@@ -271,11 +271,11 @@ by retyping, then change only heading levels and numbers. Build accounting entri
 **Files:** create `skills/stack-python/SKILL.md`; modify `skills/stack-web-cloudflare/SKILL.md`;
 test `tests/skills.test.mjs`.
 
-- [ ] **Step 1: Write the tests.** Add `the stack-python skill exists`; add `stack-python` to the
+- [x] **Step 1: Write the tests.** Add `the stack-python skill exists`; add `stack-python` to the
   versions test's list; add `no skill holds a raw invisible character`: no `.md` file under
   `skills/` contains U+2028, U+2029, U+FEFF or U+200B. Write the test's pattern with `\u`
   escapes. Run `npm test`. Expect FAIL. Commit: `test(skills): pin the Python stack pack`.
-- [ ] **Step 2: Write `stack-python`:** front matter with the description above; title
+- [x] **Step 2: Write `stack-python`:** front matter with the description above; title
   `# Python stack`; one line on where it comes from (Ticket Router Evals, 2026-11, and the research
   record); `## Versions checked on 2026-11-24` with research §8's Python table; then the lessons,
   rule first, then the reason with its incident, as in `engineering-rules`. Take these rows of
@@ -286,7 +286,7 @@ test `tests/skills.test.mjs`.
   `.gitignore` ignoring `/site`. Do not repeat the Python lines already in `engineering-rules`
   section 7; link to it. Run `npm test`. Expect PASS. Commit:
   `feat(skills): add the Python stack pack`.
-- [ ] **Step 3: Add the three wrangler lessons** (decision 11) to `stack-web-cloudflare`'s
+- [x] **Step 3: Add the three wrangler lessons** (decision 11) to `stack-web-cloudflare`'s
   Workers section, each naming its source. Run `npm test`. Expect PASS. Commit:
   `feat(skills): add Ticket Router Evals' wrangler lessons to the web pack`.
 
@@ -295,14 +295,14 @@ test `tests/skills.test.mjs`.
 **Files:** create `skills/llm-features/SKILL.md`, `skills/client-work/SKILL.md`; test
 `tests/playbook-split.test.mjs`, `tests/skills.test.mjs`.
 
-- [ ] **Step 1: Write the tests.** Map `7. LLM features` to `llm-features` and `9. Clients` to
+- [x] **Step 1: Write the tests.** Map `7. LLM features` to `llm-features` and `9. Clients` to
   `client-work`; add `the llm-features and client-work skills exist`. With the map now complete,
   add to `tests/playbook-split.test.mjs`:
   - `every section of the archive is mapped`: every section's `targetOf` is defined.
   - `the split checks all 502 lines`: the checked lines over all sections total 502.
 
   Run `npm test`. Expect FAIL. Commit: `test(skills): pin the LLM and client skills`.
-- [ ] **Step 2: Move §7** (lines 337 to 362; title `# LLM features`) **and §9** (lines 383 to
+- [x] **Step 2: Move §7** (lines 337 to 362; title `# LLM features`) **and §9** (lines 383 to
   394; title `# Client work`), accounting for the two `##` headings if not kept. Run `npm test`.
   Expect PASS. Commit: `feat(skills): move the playbook's LLM and client rules into their skills`.
 
@@ -312,14 +312,14 @@ test `tests/skills.test.mjs`.
 `.claude-plugin/marketplace.json`, `README.md`, `CLAUDE.md`, `docs/OPEN-WORK.md`,
 `docs/specs/2026-11-24-dev-process-design.md`; test `tests/skills.test.mjs`.
 
-- [ ] **Step 1: Write the tests** in `tests/skills.test.mjs`:
+- [x] **Step 1: Write the tests** in `tests/skills.test.mjs`:
   - `no skill or agent names app-build-playbook`.
   - `dev-process names each playbook skill`: `engineering-rules`, `ui-design`, `llm-features`,
     `client-work`, `stack-python`, `stack-web-cloudflare`, `stack-expo`.
 
   Run `npm test`. Expect FAIL (dev-process still names the old skill). Commit:
   `test(skills): pin that dev-process points at the split skills`.
-- [ ] **Step 2: Rewrite dev-process section 10** to this text:
+- [x] **Step 2: Rewrite dev-process section 10** to this text:
 
   ```markdown
   ## 10. Engineering rules
@@ -334,10 +334,10 @@ test `tests/skills.test.mjs`.
   engineering rules: session rules, test-first checks, hooks that enforce them, and rules per
   stack". Run `npm test`. Expect PASS. Commit:
   `feat(skills): point dev-process at the split skills`.
-- [ ] **Step 3: Check the plugin.** Run `claude plugin validate C:/dev/personal/dev-playbook`:
+- [x] **Step 3: Check the plugin.** Run `claude plugin validate C:/dev/personal/dev-playbook`:
   expect no errors. Run `claude plugin details dev-playbook`: expect 8 skills and always-on under
   1,000 tokens; record the figure in the execution log.
-- [ ] **Step 4: Update the records.** README's "It holds" list and CLAUDE.md's first paragraph
+- [x] **Step 4: Update the records.** README's "It holds" list and CLAUDE.md's first paragraph
   name the new skills. OPEN-WORK: M3's row goes; add that Ticket Router Evals' CLAUDE.md still
   names the old skill (point it at `engineering-rules` if that project resumes), and that
   `stack-python`'s CI recipe waits, with the R1/R2 script, for the next Python project. Design:
@@ -393,3 +393,6 @@ revert the merge commit. After retirement: copy `docs/archive/app-build-playbook
 | 2026-12-14 | 2 | `npm test`: 3 fail, then 322 pass; `wc -l skills/engineering-rules/SKILL.md`: 294 | descriptions containing `: ` are double-quoted in front matter (unquoted, it is invalid YAML) |
 | 2026-12-14 | 3 | `npm test`: 3 fail, then 327 pass | `ui-design` 115 lines |
 | 2026-12-14 | 4 | `npm test`: 4 fail, then 1 fail (versions only), then 337 pass; `python -m unittest discover -s tests/tools`: 10 OK | always-on descriptions total 1,417 characters |
+| 2026-12-14 | 5 | `npm test`: 2 fail, then 343 pass | the invisible-character test passed at once (the skills were already clean); `stack-python` 69 lines |
+| 2026-12-14 | 6 | `npm test`: 3 fail (the two new split tests passed at once: every section mapped, 502 lines), then 354 pass | `# LLM features` matches its `##` heading; `## 9. Clients` accounted for as cut |
+| 2026-12-14 | 7 | `npm test`: 2 fail, then 356 pass; `python -m unittest discover -s tests/tools`: 10 OK; `claude plugin validate`: passed, 3 warnings (no marketplace description, CLAUDE.md at the root, no icon), no errors; `claude plugin details dev-playbook`: 8 skills, always-on about 729 tokens | |
