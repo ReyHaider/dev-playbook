@@ -12,10 +12,11 @@ M2, adopting the process in Ticket Router Evals (design §5.5), was dropped on 2
 because that project is no longer being worked on. The design still names it as the pilot (§5.6) and
 as the first home of the R1 and R2 check script (§5.3 d), so those now wait for the next project.
 
-- Retire `~/.claude/skills/app-build-playbook` after the M3 pull request merges, with Ajlal's go
-  (M3 plan, decision 5; the hash check is in the plan's "After the branch"). Until then it loads
-  alongside the skills that replace it.
-- Ticket Router Evals' CLAUDE.md (line 49) still names the `app-build-playbook` skill (retired
-  after M3 merges): point it at `engineering-rules` if that project resumes (M3 plan, decision 3).
+- `app-build-playbook` was deleted on 2026-12-14. Still to confirm in a new session: the skill list
+  shows `engineering-rules` and not `app-build-playbook`, then tick the M3 plan's "Retire the old
+  skill". If it shows neither, the installed plugin is running its cached copy from 2026-11-24
+  (`~/.claude/plugins/cache/dev-playbook/dev-playbook/0.1.0`): refresh it through `/plugin`.
+- Ticket Router Evals' CLAUDE.md (line 49) still names the retired `app-build-playbook` skill:
+  point it at `engineering-rules` if that project resumes (M3 plan, decision 3).
 - `stack-python` has no CI recipe yet: it waits, with the R1/R2 script, for the next Python
   project, which builds and runs both (M3 plan, decision 2).
