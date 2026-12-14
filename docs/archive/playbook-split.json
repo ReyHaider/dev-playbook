@@ -73,5 +73,10 @@
     "fate": "reworded",
     "reason": "Section 10 is now section 7.",
     "where": "skills/engineering-rules/SKILL.md"
+  },
+  {
+    "line": "## 6. Design, browser and UI testing",
+    "fate": "cut",
+    "reason": "The section's heading; the section is now its own skill, titled UI design."
   }
 ]
