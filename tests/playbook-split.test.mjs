@@ -30,6 +30,8 @@ const SECTIONS = {
   "6. Design, browser and UI testing": "ui-design",
   "11. Stack notes": "stack-web-cloudflare",
   "11. Stack notes > Expo and React Native": "stack-expo",
+  "7. LLM features": "llm-features",
+  "9. Clients": "client-work",
 };
 
 function normalise(text) {
@@ -183,4 +185,16 @@ test("no accounting entry is stale", () => {
     if (!target) continue;
     assert.ok(!foundIn(target, entry.line), `accounted for but found in ${target}: ${entry.line}`);
   }
+});
+
+test("every section of the archive is mapped", () => {
+  const unmapped = sections(archive())
+    .filter((s) => !targetOf(s))
+    .map((s) => s.key);
+  assert.deepEqual(unmapped, []);
+});
+
+test("the split checks all 502 lines", () => {
+  const total = sections(archive()).reduce((sum, s) => sum + checked(s.lines).length, 0);
+  assert.equal(total, 502);
 });

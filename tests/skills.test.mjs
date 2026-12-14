@@ -43,6 +43,11 @@ test("the stack-web-cloudflare and stack-expo skills exist", () => {
   assert.ok(skillDirs.includes("stack-expo"));
 });
 
+test("the llm-features and client-work skills exist", () => {
+  assert.ok(skillDirs.includes("llm-features"));
+  assert.ok(skillDirs.includes("client-work"));
+});
+
 test("the stack-python skill exists", () => {
   assert.ok(skillDirs.includes("stack-python"));
 });
