@@ -7,7 +7,7 @@
 // It counts, under `roots`: arbitrary Tailwind values for text size, radius and shadow; hex
 // colours (outside `tokenFiles`); `transition-all`; numeric `fontSize:` values; and, outside
 // `uiDirs`, raw `<button>`, `<Pressable>` and `<div onClick=…>` tags. Files named `.test.` or
-// `.spec.` count nothing, as do node_modules and build folders.
+// `.spec.` count nothing, as do comments, node_modules and build folders.
 //
 // Run it from the project root:
 //   node design-audit.mjs           check today's counts against the budget (in CI)
@@ -18,7 +18,8 @@
 //
 // The counts are regular expressions, not a parser, so they are stable rather than perfect: a
 // `<div` whose earlier attribute holds an arrow function (`=>`) ends at that `>` and its
-// `onClick=` is missed. The budget needs only counts that move when the code does.
+// `onClick=` is missed, and a "/*" or "//" inside a string is read as a comment. The budget
+// needs only counts that move when the code does.
 
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -81,6 +82,15 @@ function normalise(relPath) {
   return relPath.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "").replace(/\/+$/, "");
 }
 
+// Comments ship nothing, so they count nothing: a "fixes #123" note is not a colour. One pass, so
+// the leftmost comment wins. A "//" after ":" is a URL; CSS has no line comments.
+const SCRIPT_COMMENT = /\/\*[\s\S]*?\*\/|(?<!:)\/\/[^\n]*/g;
+const CSS_COMMENT = /\/\*[\s\S]*?\*\//g;
+
+function stripComments(text, ext) {
+  return text.replace(ext === ".css" ? CSS_COMMENT : SCRIPT_COMMENT, " ");
+}
+
 function zeros() {
   return Object.fromEntries(RULES.map((rule) => [rule.id, 0]));
 }
@@ -93,11 +103,12 @@ export function countText(relPath, text, config) {
   const ext = path.posix.extname(name);
   const inUi = config.uiDirs.map(normalise).some((dir) => rel === dir || rel.startsWith(`${dir}/`));
   const isToken = config.tokenFiles.map(normalise).includes(rel);
+  const code = stripComments(text, ext);
   for (const rule of RULES) {
     if (!rule.extensions.includes(ext)) continue;
     if (rule.outsideUiOnly && inUi) continue;
     if (rule.skipTokenFiles && isToken) continue;
-    counts[rule.id] = text.match(rule.pattern)?.length ?? 0;
+    counts[rule.id] = code.match(rule.pattern)?.length ?? 0;
   }
   return counts;
 }
@@ -115,10 +126,13 @@ function* files(dir) {
 
 export function auditTree(root, config) {
   const totals = zeros();
+  const seen = new Set(); // overlapping roots ("src" and "src/app") count a file once
   for (const start of config.roots) {
     const dir = path.join(root, start);
     if (!existsSync(dir)) continue;
     for (const file of files(dir)) {
+      if (seen.has(file)) continue;
+      seen.add(file);
       const counts = countText(path.relative(root, file), readFileSync(file, "utf8"), config);
       for (const id of Object.keys(totals)) totals[id] += counts[id];
     }
