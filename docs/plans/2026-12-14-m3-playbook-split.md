@@ -389,3 +389,7 @@ revert the merge commit. After retirement: copy `docs/archive/app-build-playbook
 | Date | Task | Evidence (command and result) | Notes |
 |---|---|---|---|
 | 2026-12-14 | plan | preconditions and facts above | written in a think session; decisions 1 to 4 by Ajlal |
+| 2026-12-14 | 1 | `npm test`: 5 fail before the archive, then 315 pass | archive copied from the live skill with `tr -d '\r'`; `cmp` identical, hash as pinned |
+| 2026-12-14 | 2 | `npm test`: 3 fail, then 322 pass; `wc -l skills/engineering-rules/SKILL.md`: 294 | descriptions containing `: ` are double-quoted in front matter (unquoted, it is invalid YAML) |
+| 2026-12-14 | 3 | `npm test`: 3 fail, then 327 pass | `ui-design` 115 lines |
+| 2026-12-14 | 4 | `npm test`: 4 fail, then 1 fail (versions only), then 337 pass; `python -m unittest discover -s tests/tools`: 10 OK | always-on descriptions total 1,417 characters |
