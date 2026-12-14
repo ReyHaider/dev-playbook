@@ -91,6 +91,16 @@ class Report(unittest.TestCase):
             self.assertIn("subagents: 1 file", text)
             self.assertIn("TOTAL", text)
 
+    def test_since_bounds_each_sessions_first_and_last_times(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            shutil.copy(FIXTURES / "session.jsonl", root / "abcd1234-0000-0000-0000-000000000000.jsonl")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                main([str(root), "--since", "2026-11-04"])
+            header = next(line for line in out.getvalue().splitlines() if line.startswith("==="))
+            self.assertEqual(header, "=== abcd1234  2026-11-04T10:00:00.000Z -> 2026-11-04T10:00:00.000Z")
+
     def test_a_missing_folder_is_an_error(self) -> None:
         err = io.StringIO()
         with contextlib.redirect_stderr(err):

@@ -135,7 +135,8 @@ def split(c: Cost) -> str:
     return f"re-reading {pct(c.read)}, writing {pct(c.write + c.input)}, output {pct(c.output)}"
 
 
-def first_and_last(path: Path) -> tuple[str, str]:
+def first_and_last(path: Path, since: str | None = None) -> tuple[str, str]:
+    """The first and last timestamps in a transcript, on or after since when it is given."""
     first = last = ""
     with path.open(encoding="utf-8") as fh:
         for line in fh:
@@ -143,9 +144,10 @@ def first_and_last(path: Path) -> tuple[str, str]:
                 ts = json.loads(line).get("timestamp")
             except (json.JSONDecodeError, AttributeError):
                 continue
-            if ts:
-                first = first or ts
-                last = ts
+            if not ts or (since and str(ts)[:10] < since):
+                continue
+            first = first or ts
+            last = ts
     return first, last
 
 
@@ -167,7 +169,7 @@ def report(root: Path, since: str | None) -> None:
             by_bucket[bucket(c.context)] += cost(c, MAIN_WRITE).total
         contexts = [c.context for c in calls] or [0]
         models = Counter(c.model for c in calls)
-        first, last = first_and_last(main_file)
+        first, last = first_and_last(main_file, since)
 
         print(f"=== {main_file.stem[:8]}  {first} -> {last}")
         print(

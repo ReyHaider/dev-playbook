@@ -70,6 +70,16 @@ const caught = [
   "mv data /tmp/data",
   "cp /tmp/test.lock data/",
   "echo x > ${CLAUDE_PROJECT_DIR}/results/a.json",
+  // Deferred from M1's review: a named destination, uv run's option values, copies in inline code.
+  "Copy-Item -Destination results/a.json -Path tmp.json",
+  "Copy-Item -Destination:results/a.json tmp.json",
+  "Get-Item tmp.json | Copy-Item -Destination results/a.json",
+  `uv run --with rich python -c "import os; os.unlink('data/test.lock')"`,
+  `uv run -p 3.14 python -c "import os; os.unlink('data/test.lock')"`,
+  `python -c "import shutil; shutil.copy('tmp.json', 'results/a.json')"`,
+  `python -c "import shutil; shutil.copy2('/tmp/test.lock', 'data/')"`,
+  `python -c "import shutil; shutil.move('data/test.lock', '/tmp/x')"`,
+  `node -e "require('fs').copyFileSync('tmp.json', 'results/a.json')"`,
 ];
 
 for (const command of caught) {
@@ -114,6 +124,25 @@ test("a Git Bash drive path is caught", () => {
   assert.deepEqual(finding, { path: "data/test.lock", rule: "Edit(/data/test.lock)" });
 });
 
+test("a relative path is read from the folder the command runs in", () => {
+  assert.deepEqual(findProtectedWrite("rm test.lock", rules, "/repo", "/repo/data"), {
+    path: "data/test.lock",
+    rule: "Edit(/data/test.lock)",
+  });
+  assert.equal(findProtectedWrite("rm data/test.lock", rules, "/repo", "/repo/docs"), null);
+  assert.equal(findProtectedWrite("rm test.lock", rules, "/repo", "/elsewhere"), null);
+});
+
+test("a relative path is read from a Windows working folder", () => {
+  const finding = findProtectedWrite("del test.lock", rules, "C:\\dev\\My Repo", "C:\\dev\\My Repo\\data");
+  assert.deepEqual(finding, { path: "data/test.lock", rule: "Edit(/data/test.lock)" });
+});
+
+test("an absolute path and the project variable do not depend on the working folder", () => {
+  assert.notEqual(findProtectedWrite("rm /repo/data/test.lock", rules, "/repo", "/repo/docs"), null);
+  assert.notEqual(findProtectedWrite("rm $CLAUDE_PROJECT_DIR/data/test.lock", rules, "/repo", "/repo/docs"), null);
+});
+
 const allowed = [
   "cat results/a.json",
   "git diff results/a.json",
@@ -142,6 +171,12 @@ const allowed = [
   "if [ -f results/a.json ]; then cat results/a.json; fi",
   "Get-ChildItem results | ForEach-Object { $_.Name }",
   "(cd results && ls)",
+  // Deferred from M1's review: printing a protected file, and copying out of one.
+  `python -c "import sys; sys.stdout.write(open('results/a.json').read())"`,
+  `node -e "process.stdout.write(require('fs').readFileSync('results/a.json'))"`,
+  `python -c "import shutil; shutil.copy('results/a.json', '/tmp/copy.json')"`,
+  "Copy-Item -Path results/a.json -Destination /tmp/copy.json",
+  `uv run --with rich python -c "print(open('results/a.json').read())"`,
 ];
 
 for (const command of allowed) {

@@ -17,9 +17,9 @@ function project({ config = true } = {}) {
   return dir;
 }
 
-function runHook(dir, toolName, command) {
+function runHook(dir, toolName, command, cwd = dir) {
   return spawnSync(process.execPath, [script], {
-    input: JSON.stringify({ hook_event_name: "PreToolUse", tool_name: toolName, tool_input: { command }, cwd: dir }),
+    input: JSON.stringify({ hook_event_name: "PreToolUse", tool_name: toolName, tool_input: { command }, cwd }),
     encoding: "utf8",
     env: { ...process.env, CLAUDE_PROJECT_DIR: dir },
   });
@@ -43,6 +43,18 @@ test("PowerShell commands are checked too", () => {
   const dir = project();
   const result = runHook(dir, "PowerShell", "Set-Content -Path results\\a.json -Value x");
   assert.equal(JSON.parse(result.stdout).hookSpecificOutput.permissionDecision, "deny");
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("a relative path is read from the hook input's working folder", () => {
+  const dir = project();
+  mkdirSync(path.join(dir, "results"));
+  const result = runHook(dir, "Bash", "echo x > a.json", path.join(dir, "results"));
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(
+    JSON.parse(result.stdout).hookSpecificOutput.permissionDecisionReason,
+    protectedPath("results/a.json", "Edit(/results/**)"),
+  );
   rmSync(dir, { recursive: true, force: true });
 });
 

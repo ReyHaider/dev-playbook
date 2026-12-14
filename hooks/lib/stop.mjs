@@ -35,7 +35,9 @@ export async function runStopCheck({ projectDir }, deps = {}) {
   if (loaded.status === "invalid") return notice(messages.invalid(loaded.error));
   const config = loaded.config;
 
-  const fp = d.computeFingerprint(projectDir, config.watch);
+  // The config is part of the fingerprint, so a new command is checked even when no watched file
+  // changed, and even when the config file is gitignored.
+  const fp = d.computeFingerprint(projectDir, config.watch, JSON.stringify(config));
   if (fp === null) return notice(messages.couldNotCheck("not a git repository"));
 
   const file = d.stateFile(d.dataDir(), projectDir);

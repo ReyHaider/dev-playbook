@@ -21,3 +21,19 @@ for (const [projectDir, p, expected] of cases) {
     assert.equal(toProjectRelative(projectDir, p), expected);
   });
 }
+
+// A third argument names the folder a relative path is read from.
+const fromBase = [
+  ["/home/u/repo", "a.json", "/home/u/repo/results", "results/a.json"],
+  ["/home/u/repo", "../data/x", "/home/u/repo/results", "data/x"],
+  ["/home/u/repo", "a.json", "/tmp", null],
+  ["/home/u/repo", "/home/u/repo/data/x", "/tmp", "data/x"],
+  ["C:\\dev\\My Repo", "a.json", "C:\\dev\\My Repo\\results", "results/a.json"],
+  ["C:\\dev\\My Repo", "a.json", "/c/dev/My Repo/results", "results/a.json"],
+];
+
+for (const [projectDir, p, base, expected] of fromBase) {
+  test(`toProjectRelative(${JSON.stringify(projectDir)}, ${JSON.stringify(p)}, ${JSON.stringify(base)}) is ${JSON.stringify(expected)}`, () => {
+    assert.equal(toProjectRelative(projectDir, p, base), expected);
+  });
+}

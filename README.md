@@ -86,8 +86,8 @@ matching ignores case.
 
 ### What the hooks do
 
-- **Stop check.** When a turn ends and a watched file has changed since the last passing run, it
-  runs `static`, then `test`. A failure blocks the turn with the command and the last 60 lines of
+- **Stop check.** When a turn ends and a watched file or the config has changed since the last
+  passing run, it runs `static`, then `test`. A failure blocks the turn with the command and the last 60 lines of
   its output. After 3 blocks on the same change it lets the turn end with "This is not done". A
   timeout, or a command that cannot start, lets the turn end with a "could not check" warning.
 - **Red by design.** When `HEAD` is a test commit (subject type `test`, only test files) and
@@ -98,9 +98,10 @@ matching ignores case.
   `.claude/settings.json` and `.claude/settings.local.json`, are extended to Bash and PowerShell
   commands: a redirection into, or an `rm`, `mv`, `cp`, `sed -i`, `tee`, `Set-Content`,
   `Out-File`, `git checkout` or `git restore` of, a protected path is refused. So is deleting,
-  moving or restoring a folder (or the whole project) that holds one, and `git clean`. This is a
-  heuristic: it does not follow `cd`, wildcards, `git reset` or `git stash`, and a script that
-  writes the path is not caught, so CI is the backstop. Unlike Claude Code, which reads `Edit(x)` relative to the current folder, the hook
+  moving or restoring a folder (or the whole project) that holds one, and `git clean`. Relative
+  paths are read from the folder the command runs in. This is a heuristic: it does not follow a
+  `cd` inside the command, wildcards, `git reset` or `git stash`, and a script that writes the
+  path is not caught, so CI is the backstop. Unlike Claude Code, which reads `Edit(x)` relative to the current folder, the hook
   anchors `x`, `./x` and `/x` all at the project root; `//x` and `~/x` rules are skipped.
 - **Formatter.** After Claude edits or writes a file matching `formatGlobs`, `format` runs on it,
   silently.

@@ -12,7 +12,8 @@ await runHook("protect-paths", async () => {
   if (typeof command !== "string") return "";
   const projectDir = projectDirFrom(input);
   if (loadConfig(projectDir).status === "absent") return "";
-  const finding = findProtectedWrite(command, loadProtectedRules(projectDir), projectDir);
+  // Claude's shell keeps its folder between commands, so relative paths start at the input's cwd.
+  const finding = findProtectedWrite(command, loadProtectedRules(projectDir), projectDir, input.cwd || projectDir);
   if (finding === null) return "";
   return JSON.stringify({
     hookSpecificOutput: {
