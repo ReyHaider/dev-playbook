@@ -355,7 +355,7 @@ test `tests/skills.test.mjs`.
   Fixes go to a build session.
 - [x] **Pull request,** after asking Ajlal: Why, What changes, How it was checked (the commands
   above and their results). Both CI checks must pass.
-- [ ] **Retire the old skill** (decision 5), after the merge:
+- [x] **Retire the old skill** (decision 5), after the merge:
   `tr -d '\r' < ~/.claude/skills/app-build-playbook/SKILL.md | sha256sum` must still print
   `a2cb1fb5…4602` (if not, the old skill changed after the archive: stop and carry the difference
   over first). With Ajlal's go, delete `~/.claude/skills/app-build-playbook`. In a new session,
@@ -399,3 +399,4 @@ revert the merge commit. After retirement: copy `docs/archive/app-build-playbook
 | 2026-12-14 | review | `npm test`: 356 pass; `python -m unittest discover -s tests/tools`: 10 OK | fresh review (Opus 5.5, high): OPEN-WORK had dropped the retirement; two `stack-python` lessons overstated their source; the wrangler `.env` lesson did not fit a Next.js repo root; raw U+FEFF in the hooks (before M3, fixed separately). Characterisation tests without the `Test-First` trailer: 641718e's `no skill holds a raw invisible character`, and 3e8d6a8's `every section of the archive is mapped` and `the split checks all 502 lines`, passed at their own commits; each commit still failed through its other tests. Not rewritten; noted here and in the pull request |
 | 2026-12-14 | PRs | [#6](https://github.com/ReyHaider/dev-playbook/pull/6) and [#7](https://github.com/ReyHaider/dev-playbook/pull/7): both CI checks pass on each; merged as da6a950 and 3b17242; `npm test` on `main` after both: 357 pass | #7 is the review's raw U+FEFF fix, on its own branch |
 | 2026-12-14 | retire | `tr -d '\r' < ~/.claude/skills/app-build-playbook/SKILL.md \| sha256sum`: `a2cb1fb5…4602`, as pinned; `cmp` with the archive: identical; then `rm -r ~/.claude/skills/app-build-playbook`, with Ajlal's go | the folder held only `SKILL.md`. Not yet checked in a new session. The installed plugin's record points at a cache copy from 2026-11-24 (`dev-process` only, still naming the old skill), while this session read the skills from the repo |
+| 2026-12-14 | retire | `claude plugin update dev-playbook@dev-playbook`: "read from its folder … nothing to update", so the cache copy was unused; deleted `~/.claude/plugins/cache/dev-playbook`; `claude plugin details dev-playbook`: 8 skills, always-on about 729 tokens; in a new session Ajlal saw `engineering-rules` in the skill list | the cache copy also held M1's build scratch files (26, in `.superpowers/sdd/`), deleted with it. M3 is closed |
