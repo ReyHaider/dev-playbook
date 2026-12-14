@@ -43,13 +43,37 @@ test("the stack-web-cloudflare and stack-expo skills exist", () => {
   assert.ok(skillDirs.includes("stack-expo"));
 });
 
-const stackPacks = ["stack-web-cloudflare", "stack-expo"];
+test("the stack-python skill exists", () => {
+  assert.ok(skillDirs.includes("stack-python"));
+});
+
+const stackPacks = ["stack-web-cloudflare", "stack-expo", "stack-python"];
 
 test("stack packs say when their versions were checked", () => {
   for (const pack of stackPacks) {
     const text = readFileSync(path.join(root, "skills", pack, "SKILL.md"), "utf8");
     assert.match(text, /Versions checked on \d{4}-\d{2}-\d{2}/, pack);
   }
+});
+
+// An editing tool once wrote these escapes into files as the raw, invisible characters.
+const INVISIBLE = /[\u2028\u2029\ufeff\u200b]/;
+
+function markdownUnder(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...markdownUnder(full));
+    else if (entry.name.endsWith(".md")) out.push(full);
+  }
+  return out;
+}
+
+test("no skill holds a raw invisible character", () => {
+  const offenders = markdownUnder(path.join(root, "skills")).filter((file) =>
+    INVISIBLE.test(readFileSync(file, "utf8")),
+  );
+  assert.deepEqual(offenders, []);
 });
 
 for (const name of skillDirs) {
