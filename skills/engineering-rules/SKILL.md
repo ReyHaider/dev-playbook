@@ -8,8 +8,8 @@ description: "Engineering rules for any stack: decision tiers, honest records an
 Learnt building and running a client's production web app, admin panel and Expo mobile app (Sep
 to Nov 2026): Next.js 16 on Cloudflare Workers, Postgres on Neon, the Claude API, live for paying
 customers. Every rule is here because skipping it cost something; the reason follows the rule.
-Sections 1 to 10 apply to any project; section 11 is stack-specific; section 12 is the day-one
-checklist.
+Every section applies to any project; the stack notes live in the stack packs, and section 8 is
+the day-one checklist.
 
 ---
 
@@ -50,7 +50,7 @@ checklist.
   - `LESSONS.md`: one line of what bit us, one of why or what to do, and the source. Add the
     moment something bites, not only in a runbook's log.
   - `OPEN-WORK.md`: everything still to do; remove items as they ship.
-  - `docs/design/DESIGN.md`: the design system (section 6).
+  - `docs/design/DESIGN.md`: the design system (the `ui-design` skill).
   - Client asks: what we asked or promised, with **sent / not sent**. Drafts get written and
     never sent.
 - **Shipped runbooks are history.** Their commands go stale; check one against OPERATIONS before
@@ -214,7 +214,7 @@ the rest took about 1M tokens of audits once everything was written.
 - **Read the server's logs before changing server code.** "That did not save" with nothing in the
   logs was the browser: a `fetch` that threw on a flaky connection. Every save that arrived had
   succeeded; the fix was one retry of the idempotent requests, not a server change.
-- **Check the dev server you are testing is the one you just started** (section 10): a test that
+- **Check the dev server you are testing is the one you just started** (section 7): a test that
   hit an old, crashed server read its 500s as a bug in the change.
 
 ## 6. Third-party services

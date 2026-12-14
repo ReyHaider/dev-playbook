@@ -49,5 +49,29 @@
     "fate": "reworded",
     "reason": "The plan format lives in dev-process (design section 5.2); its review and hand-off steps were added to the plan template.",
     "where": "skills/dev-process/references/plan-template.md"
+  },
+  {
+    "line": "Sections 1 to 10 apply to any project; section 11 is stack-specific; section 12 is the day-one",
+    "fate": "reworded",
+    "reason": "The old section numbers; the stack notes moved to the stack packs and the checklist is now section 8.",
+    "where": "skills/engineering-rules/SKILL.md"
+  },
+  {
+    "line": "checklist.",
+    "fate": "reworded",
+    "reason": "The old section numbers; the stack notes moved to the stack packs and the checklist is now section 8.",
+    "where": "skills/engineering-rules/SKILL.md"
+  },
+  {
+    "line": "- `docs/design/DESIGN.md`: the design system (section 6).",
+    "fate": "reworded",
+    "reason": "Section 6 moved to the ui-design skill.",
+    "where": "skills/engineering-rules/SKILL.md"
+  },
+  {
+    "line": "- **Check the dev server you are testing is the one you just started** (section 10): a test that",
+    "fate": "reworded",
+    "reason": "Section 10 is now section 7.",
+    "where": "skills/engineering-rules/SKILL.md"
   }
 ]
