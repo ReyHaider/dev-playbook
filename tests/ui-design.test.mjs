@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 // The ui-design skill's templates: a DESIGN.md skeleton in Google's design.md format and a
@@ -84,4 +84,59 @@ test("the theme template keeps Tailwind's spacing", () => {
   const css = read("skills/ui-design/templates/theme.css");
   assert.doesNotMatch(css, /--spacing-\*\s*:\s*initial/);
   assert.doesNotMatch(css, /--spacing\s*:\s*initial/);
+});
+
+// The ui-design skill itself: it links its templates, names the skills and agent it hands work
+// to, pins the DESIGN.md linter, and holds design §5.8f's definition of done and the house style.
+
+const skill = () => read("skills/ui-design/SKILL.md");
+
+function sectionLines(text, heading) {
+  const lines = text.split("\n");
+  const start = lines.indexOf(heading);
+  assert.notEqual(start, -1, `a "${heading}" heading`);
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((line) => line.startsWith("## "));
+  return end === -1 ? rest : rest.slice(0, end);
+}
+
+test("ui-design links every template", () => {
+  const text = skill();
+  const templates = readdirSync(root + "skills/ui-design/templates");
+  assert.ok(templates.length >= 4, "at least the four templates");
+  for (const file of templates) {
+    assert.ok(text.includes(`templates/${file}`), `names templates/${file}`);
+  }
+});
+
+test("ui-design names the vendored and installed skills", () => {
+  const text = skill();
+  for (const name of [
+    "web-interface-guidelines",
+    "react-composition",
+    "react-native-guidelines",
+    "frontend-design",
+    "design-reviewer",
+  ]) {
+    assert.ok(text.includes(name), name);
+  }
+});
+
+test("ui-design pins the DESIGN.md linter", () => {
+  assert.ok(skill().includes("@google/design.md@0.4.0"));
+});
+
+test("ui-design's definition of done has six items", () => {
+  const items = sectionLines(skill(), "## Definition of done for a screen").filter((line) =>
+    /^\d+\. /.test(line),
+  );
+  assert.deepEqual(
+    items.map((line) => line.split(".")[0]),
+    ["1", "2", "3", "4", "5", "6"],
+  );
+});
+
+test("ui-design has a house style section", () => {
+  const bullets = sectionLines(skill(), "## House style").filter((line) => line.startsWith("- "));
+  assert.ok(bullets.length >= 14, `${bullets.length} bullets, expected at least 14`);
 });
