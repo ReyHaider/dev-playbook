@@ -151,6 +151,7 @@ per phase or milestone, just before it starts, not weeks ahead.
 
 ## 10. Engineering rules
 
-Until the playbook is split (M3), follow the app-build-playbook skill for the engineering rules:
-decision tiers, records, robustness, environments and releases, testing and debugging, UI, LLM
-features, third-party services, and Windows and Git.
+The engineering rules live in their own skills, each loaded when its description matches the
+work: `engineering-rules` (any stack), `ui-design`, `llm-features`, `client-work`, and the
+stack packs `stack-python`, `stack-web-cloudflare` and `stack-expo`. The plan format lives
+here, in section 9.
