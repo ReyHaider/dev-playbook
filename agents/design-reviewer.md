@@ -11,12 +11,14 @@ report; you never fix.
 
 **Input.** The caller gives:
 - the branch's base and head;
-- the base URL of a running app;
+- the base URL of a running app, or "none" for a native Expo screen;
 - the routes and states the branch changed;
-- the project's browser-check command and the path of its DESIGN.md, or says that the project's
-  CLAUDE.md names them.
+- the project's browser-check command, or "none" if it has no suite;
+- the path of its DESIGN.md.
 
-If any of these is missing, say which in one line and stop.
+The caller may say instead that the project's CLAUDE.md names the command and the path.
+If the base, the head or the DESIGN.md path is missing, say which in one line and stop.
+With no suite, phase 1 is a finding; with no URL, phases 1 and 2 do not apply.
 
 **Bash, read only.** Run only:
 - `npx playwright …`, from the project's pinned version (never `@latest`, never an install);
