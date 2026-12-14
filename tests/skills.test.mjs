@@ -52,6 +52,10 @@ test("the stack-python skill exists", () => {
   assert.ok(skillDirs.includes("stack-python"));
 });
 
+test("the web-interface-guidelines skill exists", () => {
+  assert.ok(skillDirs.includes("web-interface-guidelines"));
+});
+
 const stackPacks = ["stack-web-cloudflare", "stack-expo", "stack-python"];
 
 test("stack packs say when their versions were checked", () => {
